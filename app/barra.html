@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>Tyrell: barra</title>
+<link rel="stylesheet" href="widget.css">
+<link rel="stylesheet" href="mesa.css">
+</head>
+<body class="mesa topo">
+<div id="faixa" title="Clique: painel. Botão direito: escolher o que aparece aqui">
+  <div><span id="b-logo"></span><span id="b-data"></span><button id="b-paineis" type="button" hidden title="Abrir um dos seus painéis">Painéis ▾</button><button id="b-arquivos" type="button" title="Últimos arquivos e pastas">Arquivos</button><button id="b-livros" type="button" title="Livros e artigos: abrir e procurar dentro (Ctrl+Alt+L)">Biblioteca</button><button id="b-claude" type="button" hidden title="Terminal com o Claude, na pasta do projeto (Ctrl+Alt+T)">❯ Claude</button><button id="b-code" type="button" hidden title="VS Code dividindo a tela com as outras janelas">VS Code</button><button id="b-r" type="button" hidden title="Console do R (Ctrl+Alt+R)">R</button><button id="b-rstudio" type="button" hidden title="RStudio dividindo a tela com as outras janelas">RStudio</button><button id="b-git" type="button" hidden title="O que mudou, commit e histórico dos repositórios (Ctrl+Alt+G)">Git</button><button id="b-fundo" type="button" hidden title="Próximo plano de fundo. Botão direito: escolher pela miniatura">Fundo</button><button id="b-foco" type="button" title="Cronômetro de foco">Foco</button><span id="b-feriado"></span></div>
+  <div><span id="b-meio"></span></div>
+  <div id="b-dir"><span id="b-cpu" hidden></span><span id="b-mem" hidden></span><button id="b-grafico" type="button" aria-label="Uso do Claude" title="Uso do Claude: sessão em laranja, semana em ciano. Clique: abrir o gráfico"></button><span id="b-claude5" hidden></span><span id="b-claude7" hidden></span><span id="b-dolar" hidden></span><span id="b-selic" hidden></span><span id="b-bat" hidden></span><b id="b-hora"></b></div>
+</div>
+<script src="marca/marca.js"></script>
+<script src="vista.js"></script>
+<script src="marca/grafico.js"></script>
+<script src="barra.js"></script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+{
+ "agora": 1796749800000,
+ "hoje": "2026-12-08",
+ "hora": "14:10",
+ "emCurso": null,
+ "proximo": {
+  "id": "2cppum50",
+  "tipo": "compromisso",
+  "titulo": "Aula de inglês",
+  "notas": null,
+  "data": "2026-12-08",
+  "hora": "16:00",
+  "duracao_min": 120,
+  "deslocamento_min": 25,
+  "lembretes": null,
+  "rrule": null,
+  "repeticao": null,
+  "exdates": [],
+  "estado": "aberto",
+  "evento": false,
+  "presente_de": null,
+  "ocorrencia": "2026-12-08",
+  "inicio": 1796756400000,
+  "fim": 1796763600000,
+  "feito": false,
+  "atrasada": false
+ },
+ "blocos": [
+  {
+   "titulo": "Reunião do projeto",
+   "de": 600,
+   "ate": 660,
+   "tipo": "compromisso",
+   "feito": false
+  },
+  {
+   "titulo": "Aula de inglês",
+   "de": 960,
+   "ate": 1080,
+   "tipo": "compromisso",
+   "feito": false
+  },
+  {
+   "titulo": "Caminhada",
+   "de": 1260,
+   "ate": 1275,
+   "tipo": "atividade",
+   "feito": false
+  }
+ ],
+ "compromissosHoje": [
+  {
+   "id": "umjvgi4a",
+   "tipo": "compromisso",
+   "titulo": "Reunião do projeto",
+   "notas": null,
+   "data": "2026-12-08",
+   "hora": "10:00",
+   "duracao_min": 60,
+   "deslocamento_min": null,
+   "lembretes": null,
+   "rrule": null,
+   "repeticao": null,
+   "exdates": [],
+   "estado": "aberto",
+   "evento": false,
+   "presente_de": null,
+   "ocorrencia": "2026-12-08",
+   "inicio": 1796734800000,
+   "fim": 1796738400000,
+   "feito": false,
+   "atrasada": false
+  },
+  {
+   "id": "2cppum50",
+   "tipo": "compromisso",
+   "titulo": "Aula de inglês",
+   "notas": null,
+   "data": "2026-12-08",
+   "hora": "16:00",
+   "duracao_min": 120,
+   "deslocamento_min": 25,
+   "lembretes": null,
+   "rrule": null,
+   "repeticao": null,
+   "exdates": [],
+   "estado": "aberto",
+   "evento": false,
+   "presente_de": null,
+   "ocorrencia": "2026-12-08",
+   "inicio": 1796756400000,
+   "fim": 1796763600000,
+   "feito": false,
+   "atrasada": false
+  }
+ ],
+ "atividadesHoje": [
+  {
+   "id": "eujq2m94",
+   "tipo": "atividade",
+   "titulo": "Caminhada",
+   "notas": null,
+   "data": "2026-12-01",
+   "hora": "21:00",
+   "duracao_min": null,
+   "deslocamento_min": null,
+   "lembretes": null,
+   "rrule": "FREQ=DAILY",
+   "repeticao": "todo dia",
+   "exdates": [],
+   "estado": "aberto",
+   "evento": false,
+   "presente_de": null,
+   "ocorrencia": "2026-12-08",
+   "inicio": 1796774400000,
+   "fim": 1796774400000,
+   "feito": false,
+   "atrasada": false
+  },
+  {
+   "id": "8crj2twh",
+   "tipo": "atividade",
+   "titulo": "Responder ao fornecedor",
+   "notas": null,
+   "data": "2026-12-08",
+   "hora": null,
+   "duracao_min": null,
+   "deslocamento_min": null,
+   "lembretes": null,
+   "rrule": null,
+   "repeticao": null,
+   "exdates": [],
+   "estado": "aberto",
+   "evento": false,
+   "presente_de": null,
+   "ocorrencia": "2026-12-08",
+   "inicio": null,
+   "fim": null,
+   "feito": false,
+   "atrasada": false
+  }
+ ],
+ "atrasadas": [
+  {
+   "id": "b548orfb",
+   "tipo": "atividade",
+   "titulo": "Entregar o relatório",
+   "notas": null,
+   "data": "2026-12-05",
+   "hora": null,
+   "duracao_min": null,
+   "deslocamento_min": null,
+   "lembretes": null,
+   "rrule": null,
+   "repeticao": null,
+   "exdates": [],
+   "estado": "aberto",
+   "evento": false,
+   "presente_de": null,
+   "ocorrencia": "2026-12-05",
+   "inicio": null,
+   "fim": null,
+   "feito": false,
+   "atrasada": true
+  }
+ ],
+ "proximos": [
+  {
+   "id": "8yn2hepq",
+   "tipo": "compromisso",
+   "titulo": "Consulta",
+   "notas": null,
+   "data": "2026-12-09",
+   "hora": "15:00",
+   "duracao_min": null,
+   "deslocamento_min": null,
+   "lembretes": null,
+   "rrule": null,
+   "repeticao": null,
+   "exdates": [],
+   "estado": "aberto",
+   "evento": false,
+   "presente_de": null,
+   "ocorrencia": "2026-12-09",
+   "inicio": null,
+   "fim": null,
+   "feito": false,
+   "atrasada": false
+  },
+  {
+   "id": "2qoldmcd",
+   "tipo": "atividade",
+   "titulo": "Conta de luz",
+   "notas": null,
+   "data": "2026-12-10",
+   "hora": null,
+   "duracao_min": null,
+   "deslocamento_min": null,
+   "lembretes": [
+    {
+     "fecha": 5
+    },
+    {
+     "dias": 0
+    }
+   ],
+   "rrule": "FREQ=MONTHLY;BYMONTHDAY=10",
+   "repeticao": "todo mês, dia 10",
+   "exdates": [],
+   "estado": "aberto",
+   "evento": false,
+   "presente_de": null,
+   "ocorrencia": "2026-12-10",
+   "inicio": null,
+   "fim": null,
+   "feito": false,
+   "atrasada": false
+  },
+  {
+   "id": "aoh9kdug",
+   "tipo": "compromisso",
+   "titulo": "Aniversário da Ana",
+   "notas": null,
+   "data": "2026-12-12",
+   "hora": null,
+   "duracao_min": null,
+   "deslocamento_min": null,
+   "lembretes": null,
+   "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=12",
+   "repeticao": "todo ano, 12/12",
+   "exdates": [],
+   "estado": "aberto",
+   "evento": true,
+   "presente_de": null,
+   "ocorrencia": "2026-12-12",
+   "inicio": null,
+   "fim": null,
+   "feito": false,
+   "atrasada": false
+  },
+  {
+   "id": "w8jcpme1",
+   "tipo": "atividade",
+   "titulo": "Renovar o domínio do site",
+   "notas": null,
+   "data": "2026-12-15",
+   "hora": null,
+   "duracao_min": null,
+   "deslocamento_min": null,
+   "lembretes": null,
+   "rrule": null,
+   "repeticao": null,
+   "exdates": [],
+   "estado": "aberto",
+   "evento": false,
+   "presente_de": null,
+   "ocorrencia": "2026-12-15",
+   "inicio": null,
+   "fim": null,
+   "feito": false,
+   "atrasada": false
+  },
+  {
+   "id": "qsvq7jo1",
+   "tipo": "atividade",
+   "titulo": "Enviar a proposta",
+   "notas": null,
+   "data": "2026-12-17",
+   "hora": null,
+   "duracao_min": null,
+   "deslocamento_min": null,
+   "lembretes": null,
+   "rrule": null,
+   "repeticao": null,
+   "exdates": [],
+   "estado": "aberto",
+   "evento": false,
+   "presente_de": null,
+   "ocorrencia": "2026-12-17",
+   "inicio": null,
+   "fim": null,
+   "feito": false,
+   "atrasada": false
+  }
+ ],
+ "feriados": [],
+ "calendario": {
+  "de": "2026-11-28",
+  "ate": "2026-12-23",
+  "itens": [
+   {
+    "id": "0gz4cfic",
+    "ocorrencia": "2026-11-28",
+    "titulo": "Lista de exercícios",
+    "tipo": "atividade",
+    "cat": "tarefa",
+    "hora": null,
+    "fim": null,
+    "feito": true
+   },
+   {
+    "id": "nv57xxik",
+    "ocorrencia": "2026-12-02",
+    "titulo": "Resumo do capítulo 2",
+    "tipo": "atividade",
+    "cat": "tarefa",
+    "hora": null,
+    "fim": null,
+    "feito": true
+   },
+   {
+    "id": "0nuqu69p",
+    "ocorrencia": "2026-12-04",
+    "titulo": "Relatório mensal",
+    "tipo": "atividade",
+    "cat": "tarefa",
+    "hora": null,
+    "fim": null,
+    "feito": true
+   },
+   {
+    "id": "b548orfb",
+    "ocorrencia": "2026-12-05",
+    "titulo": "Entregar o relatório",
+    "tipo": "atividade",
+    "cat": "tarefa",
+    "hora": null,
+    "fim": null,
+    "feito": false
+   },
+   {
+    "id": "1pnyyzuu",
+    "ocorrencia": "2026-12-07",
+    "titulo": "Ler o capítulo 3",
+    "tipo": "atividade",
+    "cat": "tarefa",
+    "hora": null,
+    "fim": null,
+    "feito": true
+   },
+   {
+    "id": "umjvgi4a",
+    "ocorrencia": "2026-12-08",
+    "titulo": "Reunião do projeto",
+    "tipo": "compromisso",
+    "cat": "compromisso",
+    "hora": "10:00",
+    "fim": 1796738400000,
+    "feito": false
+   },
+   {
+    "id": "2cppum50",
+    "ocorrencia": "2026-12-08",
+    "titulo": "Aula de inglês",
+    "tipo": "compromisso",
+    "cat": "compromisso",
+    "hora": "16:00",
+    "fim": 1796763600000,
+    "feito": false
+   },
+   {
+    "id": "8crj2twh",
+    "ocorrencia": "2026-12-08",
+    "titulo": "Responder ao fornecedor",
+    "tipo": "atividade",
+    "cat": "tarefa",
+    "hora": null,
+    "fim": null,
+    "feito": false
+   },
+   {
+    "id": "8yn2hepq",
+    "ocorrencia": "2026-12-09",
+    "titulo": "Consulta",
+    "tipo": "compromisso",
+    "cat": "compromisso",
+    "hora": "15:00",
+    "fim": 1796842800000,
+    "feito": false
+   },
+   {
+    "id": "2qoldmcd",
+    "ocorrencia": "2026-12-10",
+    "titulo": "Conta de luz",
+    "tipo": "atividade",
+    "cat": "repete",
+    "hora": null,
+    "fim": null,
+    "feito": false
+   },
+   {
+    "id": "aoh9kdug",
+    "ocorrencia": "2026-12-12",
+    "titulo": "Aniversário da Ana",
+    "tipo": "compromisso",
+    "cat": "evento",
+    "hora": null,
+    "fim": null,
+    "feito": false
+   },
+   {
+    "id": "w8jcpme1",
+    "ocorrencia": "2026-12-15",
+    "titulo": "Renovar o domínio do site",
+    "tipo": "atividade",
+    "cat": "tarefa",
+    "hora": null,
+    "fim": null,
+    "feito": false
+   },
+   {
+    "id": "5oakfa0p",
+    "ocorrencia": "2026-12-17",
+    "titulo": "Show no parque",
+    "tipo": "compromisso",
+    "cat": "compromisso",
+    "hora": "09:00",
+    "fim": 1797512400000,
+    "feito": false
+   },
+   {
+    "id": "mnqfltgm",
+    "ocorrencia": "2026-12-17",
+    "titulo": "Almoço da equipe",
+    "tipo": "compromisso",
+    "cat": "compromisso",
+    "hora": "12:00",
+    "fim": 1797523200000,
+    "feito": false
+   },
+   {
+    "id": "qsvq7jo1",
+    "ocorrencia": "2026-12-17",
+    "titulo": "Enviar a proposta",
+    "tipo": "atividade",
+    "cat": "tarefa",
+    "hora": null,
+    "fim": null,
+    "feito": false
+   },
+   {
+    "id": "brx2j50i",
+    "ocorrencia": "2026-12-17",
+    "titulo": "Conta de internet",
+    "tipo": "atividade",
+    "cat": "repete",
+    "hora": null,
+    "fim": null,
+    "feito": false
+   },
+   {
+    "id": "e80kb80d",
+    "ocorrencia": "2026-12-18",
+    "titulo": "Comprar presente: Casamento da Lia",
+    "tipo": "atividade",
+    "cat": "tarefa",
+    "hora": null,
+    "fim": null,
+    "feito": false
+   },
+   {
+    "id": "7wmzsxmh",
+    "ocorrencia": "2026-12-19",
+    "titulo": "Casamento da Lia",
+    "tipo": "compromisso",
+    "cat": "evento",
+    "hora": "18:00",
+    "fim": 1797717600000,
+    "feito": false
+   },
+   {
+    "id": "4tdr5fq3",
+    "ocorrencia": "2026-12-20",
+    "titulo": "Revisar a seção 3",
+    "tipo": "atividade",
+    "cat": "tarefa",
+    "hora": null,
+    "fim": null,
+    "feito": false
+   }
+  ]
+ },
+ "lista": [
+  {
+   "id": "3jaxsmnh",
+   "texto": "Café"
+  },
+  {
+   "id": "b4wbvnz4",
+   "texto": "Filtro de café"
+  },
+  {
+   "id": "rzi8o8cq",
+   "texto": "Pilha AA"
+  },
+  {
+   "id": "qthlr13q",
+   "texto": "Trocar a lâmpada do corredor"
+  },
+  {
+   "id": "9vffxva4",
+   "texto": "Ver um presente de formatura, que combine com quem vai receber"
+  }
+ ],
+ "placar": {
+  "score": 25,
+  "faixa": "vermelho",
+  "variacao": -41,
+  "pontosSemana": 82,
+  "pontosTotal": 232
+ },
+ "tz": "America/Sao_Paulo"
+}

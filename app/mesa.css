@@ -1,0 +1,199 @@
+@import url("marca/cores.css");
+/* Modo mesa: painel lateral e barra do topo, em estética Blade Runner.
+   Âmbar de letreiro para estrutura e números, ciano para o que está ativo.
+   Texto corrido fica em tinta clara, sem brilho; nada pisca nem se move. */
+body.mesa {
+  color-scheme: dark;
+  color: var(--tinta);
+  background: var(--superficie);
+  font: 12px/1.35 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace;
+  overflow: hidden;
+}
+
+body.mesa, body.mesa * { box-sizing: border-box; }
+
+/* ---------- Painel ---------- */
+body.mesa.painel #topo, body.mesa.painel #feriado { display: none; }
+body.mesa #raiz {
+  height: 100vh; padding: 7px; display: flex; flex-direction: column; gap: 6px; overflow: hidden;
+  border: 1px solid var(--eixo); border-top: 2px solid var(--ambar);
+  background: radial-gradient(120% 50% at 0 0, #2a1708 0, transparent 70%), radial-gradient(120% 40% at 100% 100%, #06222a 0, transparent 70%), var(--superficie);
+}
+body.mesa #conteudo { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+body.mesa.rola { overflow: hidden; }
+body.mesa.rola #conteudo { overflow-y: auto; }
+
+/* Quadro com dois cantos cortados: a borda é o fundo de fora, o miolo é o ::before. */
+.quadro {
+  --corte: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+  position: relative; flex: none; padding: 6px 10px 8px; background: var(--eixo); clip-path: var(--corte);
+}
+.quadro::before { content: ''; position: absolute; inset: 1px; background: #0e0f13; clip-path: var(--corte); }
+.quadro > * { position: relative; }
+.quadro.lista { flex: 1 0 auto; }
+body.mesa .nome {
+  display: flex; align-items: baseline; gap: 7px; margin: 0 0 5px; color: var(--ambar);
+  font: 600 13px/1.2 var(--placa); font-stretch: condensed; letter-spacing: 0.14em; text-shadow: 0 0 9px rgba(255, 140, 50, 0.45);
+}
+.jp { font: 400 10px/1 'Yu Gothic UI', 'Meiryo', 'Noto Sans CJK JP', sans-serif; letter-spacing: 0.1em; color: var(--ciano); text-shadow: none; }
+.nome .alerta { margin-left: auto; color: var(--texto-critico); font: 400 10px/1 'Cascadia Mono', Consolas, monospace; letter-spacing: 0; text-transform: none; text-shadow: none; }
+body.mesa .bloco { margin-top: 7px; }
+body.mesa .quadro > .bloco:first-of-type, body.mesa .nome + .bloco { margin-top: 0; }
+body.mesa .bloco h2 { font: 600 10.5px/1.3 var(--placa); letter-spacing: 0.12em; color: var(--tinta2); margin-bottom: 1px; }
+body.mesa .bloco h2.com-volta { color: var(--ciano); }
+body.mesa .grande { font-size: 13.5px; }
+body.mesa .destaque { border-left: 2px solid var(--ciano); padding-left: 8px; }
+body.mesa .linha { min-height: 22px; }
+body.mesa .hora { width: 38px; color: var(--ciano); font-size: 11.5px; }
+body.mesa .meta { font-size: 10.5px; }
+body.mesa .mais { padding-left: 44px; }
+body.mesa .volta { color: var(--ciano); }
+
+/* Caixa de feito em texto: [ ] e [✓]. */
+body.mesa .caixa { width: 38px; height: 22px; margin: 0; place-items: center start; }
+body.mesa .caixa::before { content: '[ ]'; width: auto; height: auto; border: 0; background: none; color: var(--ambar); font: 12px/1 'Cascadia Mono', Consolas, monospace; white-space: pre; }
+body.mesa .caixa:hover::before { color: var(--ciano); }
+body.mesa .feito .caixa::before { content: '[✓]'; background: none; color: var(--ciano); }
+
+body.mesa .dia { height: 26px; border-radius: 0; }
+body.mesa .dia.hoje { background: var(--ambar); border-color: var(--ambar); box-shadow: 0 0 10px rgba(255, 140, 50, 0.35); }
+body.mesa .dia.hoje .num, body.mesa .dia.hoje .marcas small { color: #17100a; }
+body.mesa .dia.hoje .tipo { outline: 1.5px solid #17100a; background-color: #17100a; }
+body.mesa .dia.escolhido { border-color: var(--ciano); box-shadow: inset 0 0 0 1px var(--ciano); }
+body.mesa .feriado-linha { margin-top: 4px; font-size: 10.5px; }
+body.mesa .barra { margin: 8px 0 20px; }
+body.mesa .trilho { border-radius: 0; }
+body.mesa .bl { border-radius: 0; }
+body.mesa .agora { background: var(--ambar); }
+
+/* O placar em blocos. */
+.medida { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 9px; }
+.medida label, .cx label, label.focus { font: 500 10.5px/1.25 var(--placa); letter-spacing: 0.07em; text-transform: uppercase; color: var(--tinta2); }
+.blocos { display: flex; gap: 2px; }
+.blocos i { flex: 1; height: 9px; background: #2a2320; transform: skewX(-14deg); }
+.blocos i.on { background: var(--ambar); box-shadow: 0 0 5px rgba(255, 140, 50, 0.4); }
+.placar-linha { margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--grade); }
+.placar-linha .valor { display: inline-flex; align-items: baseline; gap: 5px; }
+.placar-linha .ponto { align-self: center; margin: 0; }
+.placar-linha b { font: 600 17px/1 var(--placa); color: var(--ambar); }
+.placar-linha small { font-size: 10.5px; color: var(--tinta2); }
+
+/* Brasil. */
+.cx { border: 1px solid var(--grade); background: #131317; padding: 4px 7px 5px; min-width: 0; }
+.cx label { display: block; white-space: nowrap; }
+.cx strong { display: block; font: 600 18px/1.15 var(--placa); color: var(--tinta); font-variant-numeric: tabular-nums; }
+.cx b { font: 600 14px/1.15 var(--placa); font-variant-numeric: tabular-nums; }
+.cx small { font-size: 10px; color: var(--tinta2); white-space: nowrap; }
+.cx.dolar { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 5px; }
+.cx.dolar strong { font-size: 25px; color: var(--ambar); text-shadow: 0 0 12px rgba(255, 140, 50, 0.4); }
+.traco { text-align: right; }
+.traco svg { display: block; margin-left: auto; }
+.traco small { font-size: 9px; }
+.fio { fill: none; stroke: var(--ciano); stroke-width: 1.8; stroke-linejoin: round; }
+.fim { fill: var(--ciano); stroke: #131317; stroke-width: 1.5; }
+.caixas .cx small { display: block; font: 400 10.5px/1.2 var(--placa); font-variant-numeric: tabular-nums; }
+.caixas { display: flex; gap: 5px; }
+.caixas .cx { flex: 1 1 0; padding-left: 6px; padding-right: 4px; }
+label.focus { display: block; margin: 6px 0 2px; }
+
+/* Painéis da pasta de atalhos. */
+.fichas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.titulo-aba { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--tinta2); background: none; border: 0; border-bottom: 1px solid transparent; padding: 0 0 2px; cursor: pointer; }
+.titulo-aba[aria-selected='true'] { color: var(--ambar); border-bottom-color: var(--ambar); text-shadow: 0 0 9px rgba(255, 140, 50, 0.45); }
+.titulo-aba:hover { color: var(--ciano); }
+.minimizar { margin-left: auto; width: 24px; height: 17px; padding: 0; font: 600 14px/1 var(--placa); letter-spacing: 0; color: var(--tinta2); background: none; border: 1px solid transparent; cursor: pointer; text-shadow: none; }
+.minimizar:hover, .minimizar:focus-visible { color: var(--ciano); border-color: var(--ciano); outline: 0; }
+.alerta + .minimizar { margin-left: 4px; }
+.etiqueta, #b-claude { font: 600 11.5px/1 var(--placa); letter-spacing: 0.06em; color: #17100a; background: var(--ambar); border: 0; padding: 4px 8px; cursor: pointer; white-space: nowrap; text-shadow: none; }
+.etiqueta { margin-left: auto; }
+.etiqueta:hover, #b-claude:hover { background: var(--ciano); }
+.ficha, .abrir, #b-paineis, #b-arquivos, #b-livros, #b-code, #b-r, #b-rstudio, #b-git, #b-fundo, #b-foco { font: 500 11.5px/1 var(--placa); letter-spacing: 0.04em; color: var(--tinta); background: #1b1512; border: 1px solid var(--eixo); padding: 5px 8px; cursor: pointer; white-space: nowrap; }
+.ficha { min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; padding: 4px 7px; }
+.ficha.parada { color: var(--texto-critico); }
+.ficha:hover, .abrir:hover, #b-paineis:hover, #b-arquivos:hover, #b-livros:hover, #b-code:hover, #b-r:hover, #b-rstudio:hover, #b-git:hover, #b-fundo:hover, #b-foco:hover { border-color: var(--ciano); color: var(--ciano); }
+.ficha:focus-visible, .abrir:focus-visible { outline: 1px solid var(--ciano); outline-offset: 1px; }
+.abrir { margin-left: auto; padding: 2px 6px; border-color: transparent; background: none; color: var(--ciano); text-shadow: none; }
+#b-paineis, #b-arquivos, #b-livros, #b-code, #b-r, #b-rstudio, #b-git, #b-fundo, #b-foco { color: var(--ambar); padding: 4px 6px; }
+
+body.mesa #anotar { margin: 0; flex: none; }
+body.mesa #texto { border-radius: 0; border-color: var(--eixo); background: #131317; padding: 6px 9px; }
+body.mesa #texto::placeholder { color: var(--tinta2); }
+body.mesa #texto:focus { outline: 1px solid var(--ciano); }
+body.mesa #aviso { left: 8px; right: 8px; bottom: 46px; border-radius: 0; border-color: var(--ciano); }
+body.mesa #aviso button { color: var(--ciano); }
+
+/* ---------- Barra do topo ---------- */
+body.mesa.topo { -webkit-app-region: no-drag; height: 100vh; border-bottom: 1px solid var(--ambar); cursor: default; user-select: none; }
+#faixa {
+  display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center; gap: 18px; height: 100%; padding: 0 12px; overflow: hidden;
+  background: linear-gradient(90deg, #2a1708 0, transparent 26%, transparent 74%, #06222a 100%), var(--superficie); cursor: pointer;
+}
+#faixa > div { display: flex; align-items: center; gap: 12px; white-space: nowrap; min-width: 0; }
+#faixa > div:first-child { gap: 5px; }
+#b-data { margin-right: 7px; }
+#b-dir { justify-content: flex-end; color: var(--tinta2); }
+#b-dir b { color: var(--tinta); font-weight: 600; }
+#b-data { font: 600 13px/1 var(--placa); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ambar); text-shadow: 0 0 9px rgba(255, 140, 50, 0.45); }
+#b-feriado { color: var(--tinta2); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+.fora, .cede { display: none !important; }
+#b-meio { overflow: hidden; text-overflow: ellipsis; }
+#b-meio::before { content: '› '; color: var(--ciano); }
+#b-meio.alerta { background: var(--ambar); color: #17100a; font-weight: 600; padding: 3px 10px; }
+#b-meio.alerta::before { color: #17100a; }
+#b-hora { font: 600 16px/1 var(--placa); letter-spacing: 0.06em; color: var(--ciano) !important; text-shadow: 0 0 10px rgba(95, 220, 234, 0.45); }
+#b-bat.baixa b, #b-dir .demais b { color: var(--texto-critico); }
+
+#b-foco.vivo { color: #ff4a3d; border-color: #ff4a3d; font-variant-numeric: tabular-nums; }
+
+/* ---------- Janela de painel e menu da barra ---------- */
+body.mesa.moldura, body.mesa.menu { height: 100vh; border: 1px solid var(--eixo); border-top: 2px solid var(--ambar); cursor: default; user-select: none; }
+#m-topo {
+  -webkit-app-region: drag; display: flex; align-items: center; gap: 9px; height: 31px; padding: 0 5px 0 11px;
+  background: linear-gradient(90deg, #2a1708 0, transparent 40%, transparent 70%, #06222a 100%);
+}
+#m-nome { font: 600 13.5px/1 var(--placa); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ambar); text-shadow: 0 0 9px rgba(255, 140, 50, 0.45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#m-jp { white-space: nowrap; }
+@media (max-width: 560px) { #m-jp { display: none; } #m-topo button { padding: 0 6px; } }
+#m-topo nav { -webkit-app-region: no-drag; display: flex; gap: 2px; margin-left: auto; }
+#m-topo button { min-width: 30px; height: 24px; padding: 0 8px; background: none; border: 1px solid transparent; color: var(--tinta2); font: 500 12.5px/1 var(--placa); cursor: pointer; white-space: nowrap; }
+#m-topo button:hover { color: var(--ciano); border-color: var(--ciano); }
+#m-topo button[data-acao='fechar']:hover { color: var(--texto-critico); border-color: var(--texto-critico); }
+#opcoes { display: grid; gap: 3px; padding: 6px; }
+#opcoes .ficha { border-color: transparent; background: none; height: 25px; font-size: 12.5px; }
+#opcoes.fotos { grid-template-columns: 1fr 1fr; gap: 6px; max-height: 100%; overflow-y: auto; }
+#opcoes .foto { height: auto; padding: 0; border: 2px solid var(--eixo); line-height: 0; }
+#opcoes .foto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+#opcoes .foto[aria-checked='true'] { border-color: var(--ambar); }
+#opcoes [role='menuitemcheckbox'] { text-align: left; white-space: pre; }
+#opcoes .desligada { color: var(--tinta2); }
+#opcoes .ficha:hover, #opcoes .ficha:focus-visible { background: #1b1512; border-color: var(--ciano); outline: 0; }
+
+/* ---------- Marca ---------- */
+svg.ic { fill: none; stroke: var(--ambar); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: square; }
+svg.ic .c { stroke: var(--ciano); }
+#b-logo { display: flex; margin-right: 7px; }
+#b-logo svg { width: 23px; height: 18px; }
+/* Até nove módulos: em duas filas, para os nomes caberem. */
+.modulos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 7px; }
+.modulo { min-width: 0; padding: 5px 0 4px; font: 500 10.5px/1.2 var(--placa); color: var(--tinta); background: #131317; border: 1px solid var(--grade); cursor: pointer; }
+.modulo svg { display: block; width: 21px; height: 21px; margin: 0 auto 3px; }
+.modulo:hover, .modulo:focus-visible { color: var(--ciano); border-color: var(--ciano); outline: 0; }
+.origami { display: flex; align-items: center; gap: 14px; color: var(--tinta2); }
+.origami svg { width: 59px; height: 60px; flex: none; }
+.modulos.curto { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 20px; align-self: center; margin: 0 0 0 auto; gap: 0; }
+.curto .modulo { height: 21px; padding: 0; }
+.curto .modulo svg { width: 17px; height: 17px; margin: 1px auto 0; }
+
+/* O gráfico do uso na barra. */
+#b-grafico { display: flex; padding: 0 2px; background: none; border: 0; cursor: pointer; }
+#b-grafico svg { width: 49px; height: 20px; fill: none; background: #09090d; }
+#b-grafico:hover svg { background: #0c2329; }
+#b-grafico .eixo { stroke: var(--eixo); }
+#b-grafico .limite { stroke: var(--texto-critico); stroke-opacity: 0.6; stroke-width: 0.8; }
+#b-grafico .area { fill: #8a35b8; fill-opacity: 0.55; }
+#b-grafico .uso { stroke-width: 1.5; stroke-linejoin: round; }
+#b-grafico .ritmo { stroke-width: 1; stroke-dasharray: 2.4 1.8; }
+#b-grafico path.sessao { stroke: var(--ambar); }
+#b-grafico path.semana { stroke: var(--ciano); }
+#b-grafico .ponta { fill: #fff3df; }
+#b-grafico .cheio { fill: #09090d; stroke: var(--texto-critico); }

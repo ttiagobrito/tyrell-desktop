@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Biblioteca</title>
+<link rel="stylesheet" href="arquivos.css">
+<link rel="stylesheet" href="biblioteca.css">
+</head>
+<body>
+<header>
+  <input id="filtro" type="text" placeholder="Palavra, título ou &quot;frase exata&quot;…" aria-label="Procurar nos livros" autocomplete="off" spellcheck="false">
+  <div id="lugares">
+    <button type="button" data-tipo="">Todos</button>
+    <button type="button" data-tipo="livro">Livros</button>
+    <button type="button" data-tipo="artigo">Artigos</button>
+    <select id="pasta" aria-label="Pasta"></select>
+  </div>
+</header>
+<div id="lista" role="listbox" aria-label="Livros e trechos"></div>
+<footer id="rodape" role="status"></footer>
+<script src="achados.js"></script>
+<script src="biblioteca-pagina.js"></script>
+</body>
+</html>

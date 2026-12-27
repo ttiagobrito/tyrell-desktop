@@ -1,0 +1,24 @@
+/* O lançador: um campo só, no meio da tela. */
+* { box-sizing: border-box; margin: 0; }
+body.mesa { color-scheme: dark; overflow: hidden; user-select: none; cursor: default; color: var(--tinta); background: var(--superficie); font: 14px/1.35 'Cascadia Mono', Consolas, monospace; }
+#caixa {
+  max-height: 100vh; display: flex; flex-direction: column; padding: 12px; border: 1px solid var(--eixo); border-top: 2px solid var(--ambar);
+  background: radial-gradient(80% 60% at 0 0, #2a1708 0, transparent 70%), radial-gradient(70% 50% at 100% 100%, #06222a 0, transparent 70%), var(--superficie);
+}
+.campo { flex: none; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 14px; border: 1px solid var(--ciano); background: #131318; color: var(--ambar); font-size: 19px; }
+#texto { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--tinta); caret-color: var(--ciano); font: inherit; user-select: text; }
+#texto::placeholder { color: #94826f; font-size: 14px; }
+#lista { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--eixo) transparent; }
+h2 { margin: 11px 4px 4px; font: 600 12.5px/1.2 var(--placa); letter-spacing: 0.06em; color: var(--tinta2); }
+.item { display: flex; align-items: center; gap: 12px; height: 35px; padding: 0 11px; border: 1px solid transparent; }
+.item svg { flex: none; width: 19px; height: 19px; fill: none; stroke: var(--ambar); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: square; }
+.item svg .c { stroke: var(--ciano); }
+.item .nome { flex: 0 1 auto; min-width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item small { margin-left: auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--tinta2); font-size: 12px; }
+.item[aria-selected='true'] { border-color: var(--ambar); background: #2a1a0f; }
+mark { background: none; color: var(--ambar); }
+#aviso { flex: none; display: flex; align-items: center; gap: 10px; padding: 12px 4px 2px; }
+#aviso[hidden] { display: none; }
+#aviso span { flex: 1; }
+#aviso button { height: 27px; padding: 0 11px; background: none; border: 1px solid var(--eixo); color: var(--tinta); font: 500 13px/1 var(--placa); cursor: pointer; }
+#aviso button:hover, #aviso button:focus-visible { border-color: var(--ciano); color: var(--ciano); outline: 0; }

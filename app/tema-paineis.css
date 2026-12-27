@@ -1,0 +1,43 @@
+/* Tema dos painéis abertos na janela do modo mesa. As páginas usam variáveis de
+   cor, em três famílias de nomes; aqui elas recebem as cores do Tyrell. Séries
+   de gráfico ficam com as cores que a própria página já tem para fundo escuro. */
+:root, :root[data-theme], body {
+  color-scheme: dark !important;
+  --bg: #0c0d11 !important;
+
+  /* Primeira família de nomes. */
+  --surface: #101116 !important; --ink: #f1e6d8 !important; --muted: #b8a592 !important; --faint: #94826f !important;
+  --rule: #3a2b1f !important; --band: #17151a !important; --chip: #1f1812 !important; --accent2: #5fdcea !important;
+  --good: #5fd6a5 !important; --bad: #ff7a6b !important; --warn: #e0b04a !important;
+
+  /* Segunda. */
+  --bg-card: #101116 !important; --bg-side: #14110f !important; --text: #f1e6d8 !important; --text-soft: #b8a592 !important;
+  --accent: #ff9d45 !important; --accent-soft: #2b1c0f !important;
+  --blue: #6cbcf5 !important; --blue-soft: #0f2230 !important; --green: #5fd6a5 !important; --green-soft: #0e2a20 !important;
+  --red: #ff7a6b !important; --red-soft: #351715 !important; --purple: #bda2f5 !important; --purple-soft: #231a36 !important;
+  --shadow: none !important;
+
+  /* Terceira. */
+  --fg: #f1e6d8 !important; --border: #5a4029 !important; --table-head: #1b1612 !important; --code-bg: #16161b !important;
+  --pass-bg: #0e2a20 !important; --pass-fg: #5fd6a5 !important; --differ-bg: #351715 !important; --differ-fg: #ff7a6b !important;
+}
+html, body { background-color: #0c0d11 !important; }
+h1, h2, h3 { font-family: 'Bahnschrift', 'DIN Alternate', 'Roboto Condensed', system-ui, sans-serif !important; letter-spacing: 0.03em !important; }
+h1, h2 { color: #ff9d45 !important; text-shadow: 0 0 10px rgba(255, 140, 50, 0.35) !important; }
+*:not(input) { border-radius: 0 !important; }
+::selection { background: #ff9d45; color: #17100a; }
+::-webkit-scrollbar { width: 10px; height: 10px; background: #0c0d11; }
+::-webkit-scrollbar-thumb { background: #5a4029; }
+::-webkit-scrollbar-thumb:hover { background: #ff9d45; }
+
+/* Botões, campos e código escritos com cor clara direto no CSS da página. O que
+   for de uma página só vai no arquivo de `temaPaineis`, no config.json. */
+.btn, thead th { border: 1px solid #7a5433 !important; }
+select, textarea, input[type='text'], input[type='number'], input[type='time'], input[type='search'] { background: #16161b !important; color: #f1e6d8 !important; }
+blockquote { color: #d8c8b4 !important; }
+code { background: #241b13 !important; color: #f1e6d8 !important; }
+
+/* Em meia tela, o cabeçalho das páginas quebra em várias linhas: ele rola junto em vez de cobrir o texto. */
+@media (max-width: 700px) {
+  .topbar, body > header { position: static !important; }
+}

@@ -1,0 +1,43 @@
+/* O gráfico do uso do Claude, sessão e semana juntas. Desce da barra. */
+* { box-sizing: border-box; margin: 0; }
+body.mesa {
+  height: 100vh; overflow: hidden; padding: 12px 14px; user-select: none; cursor: default; color: var(--tinta);
+  font: 500 13.5px/1.45 var(--placa); border: 1px solid var(--eixo); border-top: 2px solid var(--ambar); background: var(--superficie);
+}
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+h1 { font: 600 14px/1.2 var(--placa); letter-spacing: 0.1em; color: var(--ambar); }
+header p { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--tinta2); }
+header i { width: 18px; border-top: 2px solid var(--tinta2); }
+header i:not(:first-child) { margin-left: 10px; }
+header .ritmo { border-top-style: dashed; }
+header .limite { border-top-color: var(--texto-critico); }
+#sessao { --cor: var(--ambar); }
+#semana { --cor: var(--ciano); }
+main { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.topo { display: flex; align-items: baseline; justify-content: space-between; padding-top: 5px; border-top: 2px solid var(--cor); }
+h2 { font: 600 15px/1.3 var(--placa); color: var(--tinta); }
+.topo b { font: 600 28px/1 var(--placa); color: var(--cor); }
+.topo b.demais { color: var(--texto-critico); }
+.linhas { margin-top: 4px; color: var(--tinta2); }
+.linhas .demais { color: var(--texto-critico); }
+
+svg { display: block; width: 100%; }
+svg path { fill: none; }
+text { font: 500 11px/1 var(--placa); fill: var(--tinta2); }
+.tela { fill: #09090d; }
+svg .grade { stroke: #221c1c; }
+svg .eixo { stroke: var(--eixo); }
+svg .limite { stroke: var(--texto-critico); stroke-opacity: 0.75; }
+svg .area { fill: url(#roxo); }
+.r0 { stop-color: #a23bd0; stop-opacity: 0.6; }
+.r1 { stop-color: #5b1f86; stop-opacity: 0.3; }
+svg .uso { stroke-width: 2.2; stroke-linejoin: round; }
+svg .ritmo { stroke-width: 1.6; stroke-dasharray: 5 4; }
+path.sessao { stroke: var(--ambar); }
+path.semana { stroke: var(--ciano); }
+svg .uso.sessao { filter: drop-shadow(0 0 4px #ff8a2ecc); }
+svg .uso.semana { filter: drop-shadow(0 0 4px #2fb6c8aa); }
+.ponta { fill: #fff3df; stroke-width: 1.6; }
+.ponta.sessao { stroke: var(--ambar); }
+.ponta.semana { stroke: var(--ciano); }
+.cheio { fill: var(--superficie); stroke: var(--texto-critico); stroke-width: 1.8; }

@@ -1,0 +1,9 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Tyrell: imagem da tela de bloqueio</title>
+<!-- scripts/bloqueio.ps1 fotografa esta página. A hora e a data são do Windows, no alto, no centro. -->
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(#0003, transparent 40%, #0007), url(../cenario/cidade.jpg) center / cover; }
+div { position: absolute; right: 3.4vw; bottom: 9vh; display: flex; align-items: center; gap: 14px; font: 600 22px/1 Bahnschrift, sans-serif; letter-spacing: 0.3em; color: #f1e6d8; }
+svg { width: 52px; height: 46px; }
+</style>
+<div><span id="p"></span>TYRELL</div>
+<script src="marca.js"></script><script>document.getElementById('p').innerHTML = Marca.piramide()</script></html>

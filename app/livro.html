@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:">
+<title>Livro</title>
+<link rel="stylesheet" href="node_modules/pdfjs-dist/web/pdf_viewer.css">
+<link rel="stylesheet" href="livro.css">
+</head>
+<body>
+<header>
+  <div class="achar">
+    <input id="busca" type="text" placeholder="Procurar neste PDF… (Ctrl+F)" aria-label="Procurar neste PDF" autocomplete="off" spellcheck="false">
+    <button id="antes" type="button" title="Página anterior com a palavra (Shift+Enter)" aria-label="Página anterior com a palavra" disabled>‹</button>
+    <span id="conta" role="status"></span>
+    <button id="depois" type="button" title="Próxima página com a palavra (Enter)" aria-label="Próxima página com a palavra" disabled>›</button>
+  </div>
+  <div class="ir">
+    <label>pág. <input id="pagina" type="text" inputmode="numeric" aria-label="Ir para a página" autocomplete="off"></label><span id="total"></span>
+    <button id="menos" type="button" title="Diminuir (Ctrl −)" aria-label="Diminuir">−</button>
+    <button id="largura" type="button" title="Ajustar à largura da janela (Ctrl 0)" aria-label="Ajustar à largura">↔</button>
+    <button id="mais" type="button" title="Aumentar (Ctrl +)" aria-label="Aumentar">+</button>
+  </div>
+</header>
+<main>
+  <nav id="sumario" hidden aria-label="Sumário"></nav>
+  <div id="area">
+    <div id="folhas" tabindex="0"><div id="viewer" class="pdfViewer"></div></div>
+    <div id="aviso" role="status"></div>
+  </div>
+</main>
+<script src="achados.js"></script>
+<script type="module" src="livro.js"></script>
+</body>
+</html>

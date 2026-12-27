@@ -1,0 +1,18 @@
+:root {
+  --fundo: #0c0d11; --tinta: #f1e6d8; --tinta2: #b8a592; --ambar: #ff9d45; --ciano: #5fdcea; --eixo: #7a5433; --grade: #2b2119;
+  --placa: 'Bahnschrift', 'DIN Alternate', 'Roboto Condensed', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--fundo); color: var(--tinta2); font: 12px/1.35 'Cascadia Mono', Consolas, monospace; user-select: none; cursor: default; }
+main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px; }
+/* O papel fica branco: é a cor com que o gráfico será salvo. */
+img { max-width: 100%; max-height: 100%; min-width: 0; background: #fff; }
+[hidden] { display: none; }
+footer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-top: 1px solid var(--grade); }
+#aviso { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ciano); }
+#conta { white-space: nowrap; }
+button { font: 500 12.5px/1 var(--placa); letter-spacing: 0.04em; color: var(--tinta); background: #1b1512; border: 1px solid var(--eixo); padding: 6px 9px; cursor: pointer; }
+button:hover:enabled, button:focus-visible { border-color: var(--ciano); color: var(--ciano); outline: none; }
+button:disabled { opacity: 0.4; cursor: default; }

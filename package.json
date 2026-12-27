@@ -1,0 +1,18 @@
+{
+  "name": "tyrell",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Desktop Tyrell: painel, barra, janelas divididas, Arquivos e Biblioteca sobre o Windows.",
+  "type": "module",
+  "scripts": {
+    "start": "npm --prefix app start",
+    "test": "vitest run",
+    "tipos": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

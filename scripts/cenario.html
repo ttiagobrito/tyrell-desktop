@@ -1,0 +1,88 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Tyrell: cenário</title>
+<!-- A cidade à noite, desenhada aqui. scripts/cenario.sh fotografa esta página em app/cenario/cidade.jpg.
+     Muitos tons de azul e verde escuros, uma pirâmide ao longe e os rastros de luz das motos. -->
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#05080c}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+const W = 2560, H = 1600, c = document.getElementById('c'), x = c.getContext('2d');
+c.width = W; c.height = H;
+// Sorteio com semente: a mesma cidade toda vez.
+let s = 19880716;
+const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+const entre = (a, b) => a + (b - a) * r();
+const um = (l) => l[Math.floor(r() * l.length)];
+const faixa = (y0, y1, ...cores) => { const g = x.createLinearGradient(0, y0, 0, y1); cores.forEach((k, i) => g.addColorStop(i / (cores.length - 1), k)); return g; };
+const brilho = (cx, cy, raio, cor, forca) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, raio); g.addColorStop(0, cor); g.addColorStop(1, 'transparent'); x.globalAlpha = forca; x.fillStyle = g; x.fillRect(cx - raio, cy - raio, 2 * raio, 2 * raio); x.globalAlpha = 1; };
+
+// Céu
+x.fillStyle = faixa(0, 1150, '#04070d', '#071521', '#0c2a35', '#15454a', '#2a6660'); x.fillRect(0, 0, W, H);
+brilho(1640, 1060, 1150, '#3f9c8b', 0.42);
+brilho(1640, 1100, 520, '#ff9d45', 0.30);
+for (let i = 0; i < 60; i++) { x.globalAlpha = entre(0.02, 0.05); x.fillStyle = um(['#0a1c28', '#2b6a66', '#123743']); x.beginPath(); x.ellipse(entre(0, W), entre(120, 900), entre(260, 700), entre(10, 46), 0, 0, 7); x.fill(); }
+x.globalAlpha = 1;
+
+// Pirâmide ao longe, com o feixe
+{ const cx = 1640, base = 1090; x.fillStyle = faixa(120, 640, 'transparent', '#ffd9a066'); x.beginPath(); x.moveTo(cx - 5, 640); x.lineTo(cx + 5, 640); x.lineTo(cx + 44, 60); x.lineTo(cx - 44, 60); x.fill();
+  [[640, 712], [728, 806], [822, 910], [926, 1050]].forEach(([a, b]) => { const m = (y) => 70 + (y - 640) * 0.78, q = (y) => cx + m(y) * 0.28;
+    const face = (p, cor) => { x.fillStyle = cor; x.beginPath(); p.forEach(([u, v], i) => (i ? x.lineTo(u, v) : x.moveTo(u, v))); x.fill(); };
+    face([[cx - m(a), a], [q(a), a], [q(b), b], [cx - m(b), b]], '#1d474b'); face([[q(a), a], [cx + m(a), a], [cx + m(b), b], [q(b), b]], '#102d35');
+    for (let y = a + 7; y < b - 5; y += 9) for (let u = cx - m(y) + 7; u < cx + m(y) - 6; u += 8) if (r() < 0.3) { x.fillStyle = r() < 0.75 ? '#ffcf8a' : '#8fe6dc'; x.globalAlpha = entre(0.35, 0.95); x.fillRect(u, y, 3, 3); }
+    x.globalAlpha = 1; });
+  x.fillStyle = faixa(base - 160, base + 60, 'transparent', '#1f5553'); x.fillRect(0, base - 160, W, 220); }
+
+// Camadas de prédios, do longe para o perto
+const camadas = [
+  { base: 1180, alto: [90, 330], largo: [34, 92], cor: ['#17434a', '#1a4a4e', '#143d47'], luz: 0.10, p: [3, 3, 9, 10] },
+  { base: 1260, alto: [160, 520], largo: [52, 132], cor: ['#0f3039', '#113640', '#0d2a36'], luz: 0.15, p: [4, 4, 11, 13] },
+  { base: 1360, alto: [220, 720], largo: [80, 190], cor: ['#0a212b', '#0c2731', '#091c28'], luz: 0.17, p: [5, 6, 14, 17] },
+  { base: 1500, alto: [260, 900], largo: [120, 270], cor: ['#06151e', '#081a23', '#05111b'], luz: 0.15, p: [7, 9, 19, 24] },
+];
+const LUZES = ['#ffcf8a', '#ffb765', '#9fe9de', '#e8f6ea', '#5fc9c0'];
+camadas.forEach((k, n) => {
+  for (let u = -40; u < W; ) {
+    const l = entre(...k.largo);
+    // Um vale no meio, para a pirâmide aparecer.
+    const vale = Math.min(1, 0.22 + Math.abs(u + l / 2 - 1640) / (820 + n * 120));
+    const h = entre(...k.alto) * vale, y = k.base - h, cor = um(k.cor);
+    x.fillStyle = cor; x.fillRect(u, y, l, H - y);
+    const tipo = r();
+    if (tipo < 0.3) x.fillRect(u + l * 0.2, y - h * 0.09, l * 0.5, h * 0.1);
+    else if (tipo < 0.5) { x.fillRect(u + l * 0.48, y - h * 0.22, 3 + n, h * 0.22); brilho(u + l * 0.48 + 2, y - h * 0.22, 16 + n * 5, '#ff4a3d', 0.9); }
+    else if (tipo < 0.62) { x.beginPath(); x.moveTo(u, y); x.lineTo(u + l, y - l * 0.35); x.lineTo(u + l, y + 2); x.fill(); }
+    x.fillStyle = '#ffffff'; x.globalAlpha = 0.035; x.fillRect(u, y, 3 + n, H - y); x.globalAlpha = 1;
+    const [pw, ph, dx, dy] = k.p, tom = um(LUZES), cheio = k.luz * entre(0.3, 2);
+    for (let v = y + dy; v < k.base + 60; v += dy) { const andar = r() < 0.05; for (let w = u + dx * 0.7; w < u + l - pw - 3; w += dx) if (r() < (andar ? 0.85 : cheio)) { x.fillStyle = r() < 0.7 ? tom : um(LUZES); x.globalAlpha = entre(0.25, 0.9); x.fillRect(w, v, pw, ph); } }
+    x.globalAlpha = 1;
+    if (n > 0 && r() < 0.17) { const cor2 = um(['#5fdcea', '#ff9d45', '#e5478c', '#5fd6a5']), a = entre(80, 210), px = u + entre(8, Math.max(9, l - 30)); brilho(px + 10, y + 60 + a / 2, a, cor2, 0.28); x.fillStyle = cor2; x.globalAlpha = 0.8; for (let q = 0; q < a; q += 26) { x.fillRect(px, y + 60 + q, 18, 3); x.fillRect(px + entre(2, 12), y + 60 + q, 3, 18); x.fillRect(px + 3, y + 70 + q, entre(6, 14), 3); } x.globalAlpha = 1; }
+    u += l + (r() < 0.2 ? entre(4, 30) : -2);
+  }
+  // Névoa entre as camadas: é ela que dá a distância.
+  x.fillStyle = faixa(k.base - 330, k.base + 40, 'transparent', ['#2a6b6699', '#1b4d5080', '#12353c70', '#08182190'][n]); x.fillRect(0, k.base - 330, W, 370);
+});
+
+// Pista elevada, em perspectiva para a pirâmide
+const F = [1640, 1150];
+const pista = (p, a) => { const t = p ** 2.4; return [F[0] + (a - F[0]) * t, F[1] + (H + 60 - F[1]) * t]; };
+x.fillStyle = faixa(1150, H, '#0b2229', '#050c12', '#03070b'); x.beginPath(); x.moveTo(...F); x.lineTo(-1500, H + 60); x.lineTo(2900, H + 60); x.fill();
+// Uma faixa que engrossa ao chegar perto, com as pontas apagando: três camadas, do halo ao miolo.
+const rastro = (a, [miolo, halo], esp, de, ate, forca) => {
+  const [u, v] = pista(de, a), [u2, v2] = pista(ate, a), d = Math.hypot(u2 - u, v2 - v), nx = -(v2 - v) / d, ny = (u2 - u) / d;
+  for (const [g, f, cor] of [[8, 0.10, halo], [3.4, 0.22, halo], [1, 0.95, miolo]]) {
+    const w1 = esp * g * 0.5 * (0.12 + de * de), w2 = esp * g * 0.5 * (0.12 + ate * ate);
+    const t = x.createLinearGradient(u, v, u2, v2); t.addColorStop(0, 'transparent'); t.addColorStop(0.12, cor); t.addColorStop(ate > 1 ? 1 : 0.8, cor); if (ate <= 1) t.addColorStop(1, 'transparent');
+    x.globalAlpha = f * forca; x.fillStyle = t; x.beginPath(); x.moveTo(u + nx * w1, v + ny * w1); x.lineTo(u2 + nx * w2, v2 + ny * w2); x.lineTo(u2 - nx * w2, v2 - ny * w2); x.lineTo(u - nx * w1, v - ny * w1); x.fill();
+  }
+  x.globalAlpha = 1;
+};
+x.globalCompositeOperation = 'lighter';
+for (const a of [-1500, 2900]) rastro(a, ['#2c6d70', '#1d4a4d'], 7, 0.02, 1.02, 0.9);
+for (const [a, de, ate] of [[-900, 0.15, 1.02], [-640, 0.05, 0.82], [-610, 0.3, 1.02], [-140, 0.1, 1.02], [-80, 0.12, 1.02], [330, 0.25, 0.94]]) rastro(a, ['#ff6a55', '#ff2a1c'], entre(7, 12), de, ate, 1);
+for (const [a, de, ate] of [[1180, 0.1, 1.02], [1500, 0.22, 0.9], [1960, 0.05, 1.02], [2020, 0.4, 1.02]]) rastro(a, ['#fff0d2', '#ffb765'], entre(5, 9), de, ate, 0.7);
+x.globalCompositeOperation = 'source-over';
+
+// Naves, chuva fina e a borda mais escura
+for (const [u, v, k] of [[620, 420, 1.2], [980, 610, 0.7], [2140, 360, 1], [2290, 700, 0.6], [1210, 300, 0.5]]) { x.fillStyle = '#04090d'; x.beginPath(); x.ellipse(u, v, 34 * k, 8 * k, -0.05, 0, 7); x.fill(); brilho(u - 32 * k, v, 20 * k, '#ff4a3d', 1); brilho(u + 33 * k, v, 26 * k, '#fff0d2', 1); x.fillStyle = '#fff0d2'; x.globalAlpha = 0.25; x.fillRect(u + 33 * k, v - 1, 120 * k, 2); x.globalAlpha = 1; }
+x.strokeStyle = '#bfe8e0'; x.lineWidth = 1; for (let i = 0; i < 1500; i++) { const u = entre(0, W), v = entre(0, H), l = entre(14, 46); x.globalAlpha = entre(0.02, 0.08); x.beginPath(); x.moveTo(u, v); x.lineTo(u - l * 0.16, v + l); x.stroke(); } x.globalAlpha = 1;
+{ const g = x.createRadialGradient(W * 0.56, H * 0.58, 500, W * 0.5, H * 0.55, 1650); g.addColorStop(0, 'transparent'); g.addColorStop(1, '#010306d0'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+</script></html>

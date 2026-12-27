@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src file:">
+<title>Gráficos</title>
+<link rel="stylesheet" href="graficos.css">
+</head>
+<body>
+<main><img id="grafico" alt="" hidden></main>
+<footer>
+  <button id="antes" type="button" title="Gráfico anterior (seta para a esquerda)" aria-label="Gráfico anterior">‹</button>
+  <span id="conta">Nenhum gráfico nesta sessão</span>
+  <button id="depois" type="button" title="Próximo gráfico (seta para a direita)" aria-label="Próximo gráfico">›</button>
+  <span id="aviso" role="status"></span>
+  <button id="copiar" type="button" title="Copiar a imagem (Ctrl+C)">copiar</button>
+  <button id="salvar" type="button" title="Salvar em PNG (Ctrl+S). Sem salvar, o gráfico some quando o console fecha">salvar</button>
+</footer>
+<script src="graficos.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+/* Janela Git. O vermelho é o das motos do Akira, e só aparece no que está vivo: o ramo atual e o commit. */
+:root {
+  --fundo: #0c0d11; --tinta: #f1e6d8; --tinta2: #b8a592; --ambar: #ff9d45; --ciano: #5fdcea; --eixo: #7a5433; --grade: #2b2119; --vermelho: #ff4a3d; --verde: #5fd6a5;
+  --placa: 'Bahnschrift', 'DIN Alternate', 'Roboto Condensed', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--fundo); color: var(--tinta); font: 12.5px/1.4 'Cascadia Mono', Consolas, monospace; user-select: none; cursor: default; }
+button { font: 500 12.5px/1 var(--placa); letter-spacing: 0.04em; color: var(--tinta); background: #1b1512; border: 1px solid var(--eixo); padding: 6px 9px; cursor: pointer; white-space: nowrap; }
+button:hover:enabled, button:focus-visible { border-color: var(--ciano); color: var(--ciano); outline: 0; }
+button:disabled { opacity: 0.45; cursor: default; }
+header { padding: 8px 10px; border-bottom: 1px solid var(--eixo); }
+#repos { display: flex; flex-wrap: wrap; gap: 4px; }
+#repos .aqui { background: var(--ambar); border-color: var(--ambar); color: #17100a; font-weight: 600; }
+#ramo { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-height: 28px; }
+#nome { font: 700 19px/1 var(--placa); font-stretch: condensed; letter-spacing: 0.03em; color: var(--vermelho); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#remoto { color: var(--tinta2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#enviar { margin-left: auto; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 42%) minmax(0, 1fr); }
+section { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+#esquerda { border-right: 1px solid var(--eixo); }
+#abas { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-bottom: 1px solid var(--grade); }
+#abas button { background: none; border: 0; border-bottom: 1px solid transparent; padding: 4px 0; color: var(--tinta2); }
+#abas button[aria-selected='true'] { color: var(--ambar); border-bottom-color: var(--ambar); }
+#filtro { flex: 1; min-width: 60px; }
+input, textarea { font: inherit; color: var(--tinta); background: #131317; border: 1px solid var(--eixo); padding: 4px 8px; user-select: text; }
+input::placeholder, textarea::placeholder { color: var(--tinta2); }
+input:focus, textarea:focus { outline: 1px solid var(--ciano); }
+#lista { flex: 1; overflow-y: auto; scrollbar-color: #5a4029 var(--fundo); outline: 0; padding-bottom: 6px; }
+.grupo { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 5px 10px; background: #15120f; color: var(--ambar); font: 600 12px/1 var(--placa); letter-spacing: 0.08em; }
+.grupo button { font-size: 11.5px; padding: 4px 7px; }
+.item { display: flex; align-items: center; gap: 7px; padding: 2px 10px 2px 4px; border: 1px solid transparent; cursor: pointer; }
+.item:hover { background: #15120f; }
+.item.aqui { background: #1f1812; border-color: var(--ciano); }
+.caixa { font: inherit; letter-spacing: 0; background: none; border: 0; padding: 2px 4px; color: var(--ambar); white-space: pre; }
+.letra { width: 1ch; font-weight: 600; color: var(--ambar); }
+.letra.nova { color: var(--verde); }
+.letra.saiu { color: var(--vermelho); }
+.arquivo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arquivo small { font-size: 11px; color: var(--tinta2); }
+.vazio { padding: 16px 12px; color: var(--tinta2); }
+#gravar { display: flex; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--eixo); }
+#mensagem { flex: 1; min-width: 0; resize: vertical; max-height: 40vh; }
+#commit:enabled { background: var(--vermelho); border-color: var(--vermelho); color: #17100a; font-weight: 700; }
+#commit:hover:enabled { background: var(--ciano); border-color: var(--ciano); }
+
+/* Histórico: cada ramo é um rastro de luz, como os das lanternas das motos. */
+.commit { padding: 0 10px 0 4px; height: 42px; }
+.commit svg { flex: none; height: 42px; fill: none; }
+.commit .luz { stroke-width: 7; stroke-opacity: 0.2; }
+.commit .fio { stroke-width: 2.2; }
+.c0 { stroke: var(--vermelho); } .c1 { stroke: var(--ciano); } .c2 { stroke: var(--ambar); } .c3 { stroke: #e5478c; } .c4 { stroke: var(--verde); }
+.commit circle { fill: #fff3df; stroke-width: 2; }
+.texto { min-width: 0; }
+.texto div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.texto small { font-size: 11px; color: var(--tinta2); }
+.ref { display: inline-block; margin-right: 5px; padding: 0 5px; border: 1px solid var(--eixo); color: var(--ciano); font: 500 11px/1.4 var(--placa); }
+.ref.atual { border-color: var(--vermelho); color: var(--vermelho); }
+
+#titulo { padding: 8px 12px; min-height: 33px; border-bottom: 1px solid var(--grade); color: var(--ambar); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#diff { flex: 1; overflow: auto; padding: 8px 0; scrollbar-color: #5a4029 var(--fundo); user-select: text; cursor: text; outline: 0; }
+#diff div { padding: 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.4em; }
+#diff .mais { background: #0d2119; color: #a9ecd0; }
+#diff .menos { background: #2a1210; color: #ffb3a9; }
+#diff .trecho { color: var(--ciano); margin-top: 6px; }
+#diff .cabeca { color: var(--tinta2); }
+#aviso { padding: 5px 12px; border-top: 1px solid var(--grade); color: var(--tinta2); font-size: 11.5px; white-space: pre-wrap; max-height: 30vh; overflow-y: auto; user-select: text; min-height: 27px; }
+#aviso.erro { color: #ff9a8f; }
+@media (max-width: 720px) {
+  main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  #esquerda { border-right: 0; border-bottom: 1px solid var(--eixo); }
+}

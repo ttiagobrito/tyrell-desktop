@@ -1,0 +1,6 @@
+{
+  "name": "vazio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ocupa o lugar do @napi-rs/canvas, que o pdfjs-dist pede como opcional e o widget não usa."
+}

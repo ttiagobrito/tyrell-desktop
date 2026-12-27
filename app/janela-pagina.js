@@ -1,0 +1,11 @@
+'use strict';
+const q = new URLSearchParams(location.search);
+const nome = q.get('nome') || 'Painel';
+const tipo = q.get('tipo') || 'pagina';
+const botoes = q.get('botoes') || tipo;
+const JP = { r: '統計', graficos: '図表', git: '履歴', terminal: '端末', leitor: '文書', arquivos: '書庫', livro: '書籍', biblioteca: '図書' };
+for (const b of document.querySelectorAll('[data-tipo]')) b.hidden = !b.dataset.tipo.split(' ').includes(botoes);
+if (JP[tipo]) document.getElementById('m-jp').textContent = JP[tipo];
+document.title = nome;
+document.getElementById('m-nome').textContent = nome;
+for (const b of document.querySelectorAll('[data-acao]')) b.addEventListener('click', () => window.janela.acao(b.dataset.acao));

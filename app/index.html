@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>Tyrell</title>
+<link rel="stylesheet" href="widget.css">
+<link rel="stylesheet" href="mesa.css">
+</head>
+<body>
+<div id="raiz">
+  <header id="topo">
+    <span id="relogio"></span>
+    <span id="data"></span>
+    <span id="situacao"></span>
+    <button id="recolher" class="topo-botao" type="button"></button>
+    <button id="ocultar" class="topo-botao" type="button" title="Ocultar (volta pelo ícone da bandeja)" aria-label="Ocultar">–</button>
+  </header>
+  <div id="feriado" hidden></div>
+  <main id="conteudo"></main>
+  <form id="anotar" autocomplete="off">
+    <input id="texto" maxlength="500" placeholder="Anotar… (ex.: reunião amanhã 15h)" aria-label="Anotar na agenda">
+  </form>
+  <div id="aviso" role="status" hidden></div>
+</div>
+<script src="marca/marca.js"></script>
+<script src="vista.js"></script>
+<script src="widget.js"></script>
+</body>
+</html>

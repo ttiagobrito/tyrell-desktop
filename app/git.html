@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Git</title>
+<link rel="stylesheet" href="git.css">
+</head>
+<body>
+<header>
+  <nav id="repos" aria-label="Repositórios"></nav>
+  <div id="ramo"><b id="nome"></b><span id="remoto"></span><button id="enviar" type="button" hidden></button></div>
+</header>
+<main>
+  <section id="esquerda">
+    <div id="abas" role="tablist"><button id="aba-mudancas" type="button" role="tab">Mudanças</button><button id="aba-historico" type="button" role="tab">Histórico</button><input id="filtro" type="text" placeholder="Filtrar…" aria-label="Filtrar" autocomplete="off" spellcheck="false"></div>
+    <div id="lista" tabindex="0" aria-label="Itens"></div>
+    <form id="gravar"><textarea id="mensagem" rows="2" placeholder="Mensagem do commit" aria-label="Mensagem do commit"></textarea><button id="commit" type="submit" title="Ctrl+Enter">Commit</button></form>
+  </section>
+  <section id="direita"><div id="titulo"></div><div id="diff" tabindex="0" aria-label="Diferença"></div></section>
+</main>
+<footer id="aviso" role="status"></footer>
+<script src="git-pagina.js"></script>
+</body>
+</html>

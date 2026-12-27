@@ -1,0 +1,212 @@
+/* Cores: tinta e superfícies neutras, uma cor por tipo de item e as cores de
+   estado (vermelho, amarelo, verde) só no placar, sempre com o nome escrito.
+   As quatro cores de tipo se distinguem para quem vê todas as cores; para
+   daltônicos, não (validado em 18/12/2026), e por isso cada tipo tem também
+   um formato, o nome na legenda e o título ao tocar no dia. */
+:root {
+  --superficie: #ffffff;
+  --plano: #f6f6f6;
+  --tinta: #191919;
+  --tinta2: #666666;
+  --grade: #e7e7e7;
+  --eixo: #c2c2c2;
+  --borda: rgba(11, 11, 11, 0.12);
+  --serie: #257de0;
+  --evento: #ee7fac;
+  --tarefa: #f2a600;
+  --repete: #00b894;
+  --bom: #0aac23;
+  --atencao: #fbb315;
+  --critico: #dc3c3d;
+  --texto-bom: #006c10;
+  --texto-critico: #b8282a;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --superficie: #191919;
+    --plano: #242424;
+    --tinta: #efefef;
+    --tinta2: #9c9c9c;
+    --grade: #303030;
+    --eixo: #565656;
+    --borda: rgba(255, 255, 255, 0.12);
+    --serie: #338ced;
+    --evento: #e24d8b;
+    --tarefa: #d28e05;
+    --repete: #00a888;
+    --texto-bom: #53c556;
+    --texto-critico: #f07070;
+  }
+}
+
+html, body {
+  margin: 0;
+  background: var(--superficie);
+  color: var(--tinta);
+  font: 13px/1.35 system-ui, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  user-select: none;
+}
+/* Só rola se nem a versão mais curta das listas couber na tela. */
+body { overflow-y: hidden; }
+body.rola { overflow-y: auto; }
+/* A janela tem a altura do conteúdo (o processo principal ajusta), então a borda fecha embaixo. */
+#raiz { position: relative; padding: 10px 14px 12px; border: 1px solid var(--borda); box-sizing: border-box; }
+
+button { font: inherit; color: inherit; }
+
+/* ---------- Topo: hora grande (é por onde se arrasta a janela) ---------- */
+#topo { display: flex; align-items: baseline; gap: 8px; -webkit-app-region: drag; }
+#relogio { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+#data { color: var(--tinta2); }
+#situacao { margin-left: auto; color: var(--tinta2); font-size: 11px; white-space: nowrap; }
+#situacao.alerta { color: var(--tinta); }
+#situacao.alerta::before { content: '⚠ '; color: var(--atencao); }
+.topo-botao {
+  -webkit-app-region: no-drag;
+  border: 0; background: none; color: var(--tinta2);
+  width: 24px; height: 24px; font-size: 18px; line-height: 1; cursor: pointer; border-radius: 4px;
+  align-self: center;
+}
+.topo-botao:hover { background: var(--plano); color: var(--tinta); }
+#recolher { font-size: 14px; }
+/* Feriado: discreto antes, na cor do texto no dia. */
+#feriado { color: var(--tinta2); font-size: 12px; margin: 0 0 6px; }
+#feriado.hoje { color: var(--tinta); }
+#recolher + #ocultar { margin-left: -6px; }
+
+/* Dia recolhido: uma linha no lugar das listas; um toque abre. */
+.resumo {
+  display: flex; justify-content: space-between; gap: 8px; width: 100%; margin: 0; padding: 6px 8px; text-align: left;
+  border: 1px solid var(--borda); border-radius: 6px; background: var(--plano); cursor: pointer;
+}
+.resumo:hover { border-color: var(--eixo); }
+.resumo::after { content: '▾'; color: var(--tinta2); }
+
+/* ---------- Seções ---------- */
+.bloco { margin-top: 10px; }
+h2 { margin: 0 0 3px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tinta2); }
+.grande { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub { color: var(--tinta2); }
+.sub strong { color: var(--tinta); font-weight: 600; }
+.sair { margin-top: 2px; }
+.sair.ja { font-weight: 600; }
+.vazio { color: var(--tinta2); }
+.destaque + .destaque { margin-top: 8px; }
+
+/* ---------- Barra do dia ---------- */
+.barra { position: relative; height: 14px; margin: 4px 0 22px; }
+.trilho { position: absolute; left: 0; right: 0; top: 4px; height: 6px; background: var(--grade); border-radius: 3px; }
+.bl { position: absolute; top: 0; height: 14px; background: var(--serie); border-radius: 4px; box-shadow: 0 0 0 1px var(--superficie); }
+.bl.passou { opacity: 0.4; }
+.agora {
+  position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px;
+  background: var(--tinta); border-radius: 1px; box-shadow: 0 0 0 1px var(--superficie);
+}
+.marca { position: absolute; top: 17px; transform: translateX(-50%); font-size: 10px; color: var(--tinta2); }
+
+/* ---------- Calendário ---------- */
+.grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
+.sem { text-align: center; font-size: 10px; color: var(--tinta2); padding-bottom: 1px; }
+.dia {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; height: 27px; padding: 2px 0 0;
+  border: 1px solid transparent; border-radius: 5px; background: none; cursor: pointer; line-height: 1;
+}
+.dia:hover { background: var(--plano); }
+.num { display: flex; align-items: baseline; gap: 2px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.num small { font-size: 9px; color: var(--tinta2); }
+.dia.passou .num { color: var(--tinta2); }
+.dia.feriado .num { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+.dia.hoje { background: var(--plano); border-color: var(--tinta2); }
+.dia.hoje .num { font-weight: 700; }
+.dia.escolhido { border-color: var(--serie); box-shadow: inset 0 0 0 1px var(--serie); }
+.marcas { display: flex; align-items: center; justify-content: center; gap: 3px; height: 8px; }
+.marcas small { font-size: 9px; color: var(--tinta2); }
+
+/* A marca de cada tipo: cor e formato juntos. */
+.tipo { flex: none; display: inline-block; width: 7px; height: 7px; }
+.tipo.compromisso { background: var(--serie); border-radius: 50%; }
+.tipo.evento { background: var(--evento); transform: rotate(45deg) scale(0.9); }
+.tipo.tarefa { background: var(--tarefa); border-radius: 1px; }
+.tipo.repete { background: var(--repete); width: 8px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.tipo.apagada { opacity: 0.4; }
+.legenda { display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: var(--tinta2); }
+.legenda span { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ---------- Abas ---------- */
+.abas { display: flex; gap: 4px; margin-top: 10px; border-bottom: 1px solid var(--grade); }
+.aba {
+  flex: 1; padding: 4px 0 5px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  background: none; color: var(--tinta2); cursor: pointer;
+}
+.aba:hover { color: var(--tinta); }
+.aba[aria-selected='true'] { color: var(--tinta); font-weight: 600; border-bottom-color: var(--serie); }
+.conta { margin-left: 5px; padding: 0 5px; border-radius: 8px; background: var(--plano); font-size: 11px; font-weight: 400; color: var(--tinta2); }
+.abas + .bloco { margin-top: 8px; }
+h2.com-volta { display: flex; justify-content: space-between; align-items: baseline; }
+.volta { border: 0; background: none; padding: 0; color: var(--serie); font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; cursor: pointer; }
+
+/* ---------- Listas ---------- */
+.linha { display: flex; align-items: center; gap: 6px; min-height: 24px; }
+.hora { flex: none; width: 40px; color: var(--tinta2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.titulo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta { flex: none; color: var(--tinta2); font-size: 11px; white-space: nowrap; }
+.meta.atraso { color: var(--texto-critico); }
+.meta.perto { color: var(--tinta); font-weight: 600; }
+.passou .titulo, .feito .titulo { color: var(--tinta2); }
+.feito .titulo { text-decoration: line-through; }
+.mais { color: var(--tinta2); font-size: 11px; padding-left: 46px; }
+
+/* Caixa de "feito": alvo de 24 px, caixa desenhada de 14 px. */
+.caixa {
+  flex: none; width: 24px; height: 24px; margin: 0 10px 0 6px; padding: 0;
+  display: grid; place-items: center; border: 0; background: none; cursor: pointer;
+}
+.caixa::before {
+  content: ''; width: 14px; height: 14px; box-sizing: border-box;
+  border: 1.5px solid var(--eixo); border-radius: 4px;
+  font-size: 11px; line-height: 12px; text-align: center; color: #fff;
+}
+.caixa:hover::before { border-color: var(--serie); }
+.feito .caixa::before { content: '✓'; background: var(--serie); border-color: var(--serie); }
+
+/* ---------- Placar ---------- */
+.placar { display: flex; align-items: center; gap: 14px; }
+.placar svg { flex: none; }
+.zona { fill: none; stroke-width: 9; opacity: 0.28; }
+.zona.atual { opacity: 1; }
+.zona.vermelho, .ponto.vermelho { stroke: var(--critico); background: var(--critico); }
+.zona.amarelo, .ponto.amarelo { stroke: var(--atencao); background: var(--atencao); }
+.zona.verde, .ponto.verde { stroke: var(--bom); background: var(--bom); }
+.agulha { stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; }
+.eixo-agulha { fill: var(--tinta); stroke: var(--superficie); stroke-width: 2; }
+.score { font-size: 30px; font-weight: 600; line-height: 1; }
+.faixa { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.ponto { width: 8px; height: 8px; border-radius: 50%; }
+.var { color: var(--tinta2); font-size: 12px; }
+.var.sobe { color: var(--texto-bom); }
+
+/* ---------- Entrada, anotar e aviso ---------- */
+#anotar { margin-top: 10px; }
+#texto, .entrar input {
+  width: 100%; box-sizing: border-box; padding: 7px 10px;
+  border: 1px solid var(--eixo); border-radius: 6px;
+  background: var(--plano); color: var(--tinta); font: inherit; user-select: text;
+}
+#texto:focus, .entrar input:focus { outline: 2px solid var(--serie); outline-offset: -1px; border-color: transparent; }
+.entrar .linha { gap: 8px; margin-top: 6px; }
+.entrar button, #aviso button {
+  border: 0; background: none; color: var(--serie); font-weight: 600; cursor: pointer; padding: 4px 6px; white-space: nowrap;
+}
+.erro { color: var(--texto-critico); margin-top: 4px; }
+
+/* Flutua sobre o placar, logo acima do campo: não muda a altura da janela. */
+#aviso {
+  position: absolute; left: 14px; right: 14px; bottom: 52px; padding: 6px 4px 6px 10px; border-radius: 6px;
+  background: var(--plano); border: 1px solid var(--eixo); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  display: flex; align-items: center; gap: 8px;
+}
+#aviso[hidden] { display: none; }
+#aviso span { flex: 1; min-width: 0; }
+#anotar[hidden] { display: none; }

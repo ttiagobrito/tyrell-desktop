@@ -1,0 +1,19 @@
+/* A paleta Tyrell: âmbar é estrutura, ciano é o que está ativo. */
+body.mesa {
+  --superficie: #0c0d11;
+  --plano: #16161b;
+  --tinta: #f1e6d8;
+  --tinta2: #b8a592;
+  --grade: #33261c;
+  --eixo: #7a5433;
+  --borda: #7a5433;
+  --ambar: #ff9d45;
+  --ciano: #5fdcea;
+  --serie: #3d9be9;
+  --evento: #e5478c;
+  --tarefa: #d08b10;
+  --repete: #12a585;
+  --texto-critico: #ff7a6b;
+  --texto-bom: #5fd6a5;
+  --placa: 'Bahnschrift', 'DIN Alternate', 'Roboto Condensed', system-ui, sans-serif;
+}

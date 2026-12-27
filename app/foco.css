@@ -1,0 +1,23 @@
+/* O cronômetro de foco. Desce da barra. */
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body.mesa {
+  height: 100vh; overflow: hidden; padding: 12px 14px 14px; user-select: none; cursor: default; color: var(--tinta);
+  display: flex; flex-direction: column; font: 500 13.5px/1.45 var(--placa); border: 1px solid var(--eixo); border-top: 2px solid var(--ambar);
+  background: radial-gradient(80% 50% at 50% 42%, #0b1d22, transparent 75%), var(--superficie);
+}
+header { display: flex; align-items: baseline; gap: 9px; }
+h1 { font: 600 14px/1.2 var(--placa); letter-spacing: 0.1em; color: var(--ambar); }
+header span { font: 400 11px/1 'Yu Gothic UI', Meiryo, sans-serif; color: var(--ciano); }
+#aneis svg { display: block; width: 246px; height: 214px; margin: 0 auto; fill: none; }
+.eixo { stroke: var(--grade); }
+.falta { stroke: #20343a; stroke-width: 1.2; }
+.foi { stroke: var(--ambar); stroke-width: 2; }
+.trilho { stroke: #6b2420; stroke-width: 1.6; }
+.agora { stroke: #ff4a3d; stroke-width: 3; filter: drop-shadow(0 0 5px #ff4a3daa); }
+.agora.parado { stroke: var(--tinta2); filter: none; }
+#resta { font: 400 58px/1 Impact, 'Haettenschweiler', var(--placa); letter-spacing: 0.02em; text-align: center; font-variant-numeric: tabular-nums; }
+#situacao { min-height: 20px; margin: 4px 0 10px; text-align: center; color: var(--tinta2); }
+nav { display: flex; gap: 8px; margin-top: auto; }
+button { flex: 1; padding: 8px 0; font: 600 13px/1 var(--placa); letter-spacing: 0.04em; color: var(--ambar); background: #1b1512; border: 1px solid var(--eixo); cursor: pointer; }
+button:hover, button:focus-visible { color: var(--ciano); border-color: var(--ciano); outline: 0; }

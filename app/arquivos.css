@@ -1,0 +1,36 @@
+:root {
+  --fundo: #0c0d11; --tinta: #f1e6d8; --tinta2: #b8a592; --ambar: #ff9d45; --ciano: #5fdcea; --eixo: #7a5433; --grade: #2b2119;
+  --placa: 'Bahnschrift', 'DIN Alternate', 'Roboto Condensed', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--fundo); color: var(--tinta); font: 13px/1.35 'Cascadia Mono', Consolas, monospace; user-select: none; cursor: default; }
+header { padding: 8px 10px 6px; border-bottom: 1px solid var(--eixo); }
+#lugares { display: flex; flex-wrap: wrap; gap: 4px; }
+#lugares button { font: 500 12.5px/1 var(--placa); letter-spacing: 0.04em; color: var(--tinta); background: #1b1512; border: 1px solid var(--eixo); padding: 6px 9px; cursor: pointer; }
+#lugares button:hover { border-color: var(--ciano); color: var(--ciano); }
+#lugares button.aqui { background: var(--ambar); border-color: var(--ambar); color: #17100a; font-weight: 600; }
+#caminho { display: flex; flex-wrap: wrap; align-items: center; margin: 8px 0 6px; min-height: 20px; color: var(--tinta2); }
+#caminho button { font: inherit; color: var(--ciano); background: none; border: 0; padding: 1px 2px; cursor: pointer; }
+#caminho button:hover { text-decoration: underline; }
+#caminho b { color: var(--ambar); font-weight: 600; padding: 1px 2px; }
+#filtro { width: 100%; font: inherit; color: var(--tinta); background: #131317; border: 1px solid var(--eixo); padding: 6px 9px; user-select: text; }
+#filtro::placeholder { color: var(--tinta2); }
+#filtro:focus { outline: 1px solid var(--ciano); }
+#lista { flex: 1; overflow-y: auto; padding: 4px 6px; scrollbar-color: #5a4029 var(--fundo); }
+.item { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 3px 4px; border: 1px solid transparent; cursor: pointer; }
+.item:hover { background: #15120f; }
+.item[aria-selected='true'] { background: #1f1812; border-color: var(--ciano); }
+.sinal { color: var(--ambar); text-align: center; }
+.item.pasta .sinal, .item.pasta .nome { color: var(--ciano); }
+.nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.onde { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tinta2); font-size: 11px; }
+.quando { color: var(--tinta2); font-size: 11.5px; white-space: nowrap; }
+.ver { font: 500 12px/1 var(--placa); color: var(--tinta2); background: none; border: 1px solid transparent; padding: 4px 6px; cursor: pointer; visibility: hidden; }
+.item:hover .ver, .item[aria-selected='true'] .ver { visibility: visible; }
+.botoes { white-space: nowrap; }
+.ver:hover { color: var(--ciano); border-color: var(--ciano); }
+.vazio { padding: 18px 12px; color: var(--tinta2); }
+footer { padding: 5px 12px; border-top: 1px solid var(--grade); color: var(--tinta2); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 520px) { .tam { display: none; } }

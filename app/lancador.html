@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Tyrell: lançador</title>
+<link rel="stylesheet" href="marca/cores.css">
+<link rel="stylesheet" href="lancador.css">
+</head>
+<body class="mesa">
+<div id="caixa">
+  <label class="campo"><span aria-hidden="true">❯</span><input id="texto" type="text" maxlength="300" autocomplete="off" aria-label="Procurar ou anotar" placeholder="livro, arquivo, painel, programa ou anotação" role="combobox" aria-expanded="true" aria-controls="lista"></label>
+  <div id="lista" role="listbox"></div>
+  <div id="aviso" role="status" hidden></div>
+</div>
+<script src="vista.js"></script>
+<script src="achados.js"></script>
+<script src="marca/marca.js"></script>
+<script src="lancador-pagina.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Tyrell: telas</title>
+<style>
+:root{--f:#0c0d11;--t:#f1e6d8;--t2:#b8a592;--g:#33261c;--e:#7a5433;--a:#ff9d45;--c:#5fdcea;--p:'Bahnschrift','DIN Alternate',sans-serif;--m:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box;margin:0}body{width:1280px;height:800px;overflow:hidden;background:#000;color:var(--t);font:12px/1.4 var(--m);position:relative}
+section{display:none;position:absolute;inset:0;background-size:cover;background-position:center}
+.jp{font:400 10px/1 'Yu Gothic UI',Meiryo,sans-serif;letter-spacing:.1em;color:var(--c)}
+.grad{background:radial-gradient(120% 50% at 0 0,#2a1708 0,transparent 70%),radial-gradient(120% 40% at 100% 100%,#06222a 0,transparent 70%),var(--f)}
+/* abertura */
+#abertura{background:radial-gradient(60% 55% at 50% 46%,#3a1d08 0,#120a06 60%,#07070a 100%)}
+#abertura .logo{position:absolute;left:50%;top:-10px;width:500px;height:464px;transform:translateX(-50%)}
+#abertura .chao{position:absolute;inset:706px 0 0;background:linear-gradient(#5a2e0f,#1d0f07 3px,#090706 70%)}
+#abertura .chao::after{content:'';position:absolute;left:340px;width:600px;top:3px;height:80px;background:radial-gradient(50% 100% at 50% 0,#ff9d4533,transparent)}
+#abertura .nome{position:absolute;top:474px;left:0;width:100%;text-align:center}#abertura .nome svg{width:560px;height:56px}
+#abertura .lema{position:absolute;top:552px;width:100%;text-align:center;font:500 19px/1 var(--p);letter-spacing:.34em;text-indent:.34em;color:var(--a)}
+#abertura .uni{position:absolute;left:1010px;top:578px;width:140px;height:132px}#abertura .uni.refl{top:706px;transform:scaleY(-1);opacity:.34;-webkit-mask:linear-gradient(transparent 45%,#000)}
+#carga{position:absolute;left:390px;width:500px;top:612px}
+.bl{display:flex;gap:3px}.bl i{flex:1;height:9px;background:#2a2320;transform:skewX(-14deg)}.bl i.on{background:var(--a);box-shadow:0 0 6px #ff8c3288}
+#carga p{display:flex;justify-content:space-between;color:var(--t2);margin-top:10px}#carga b{color:var(--c);font-weight:400}
+/* bloqueio */
+#bloqueio{background-image:linear-gradient(#0003,transparent 40%,#0007),url(../app/cenario/cidade.jpg)}
+#bloqueio .h{position:absolute;top:70px;width:100%;text-align:center;font:600 104px/1 'Segoe UI Variable Display','Segoe UI',sans-serif;color:#fff}
+#bloqueio .d{position:absolute;top:182px;width:100%;text-align:center;font:600 20px/1 'Segoe UI',sans-serif;color:#fff}
+#bloqueio .marca{position:absolute;right:44px;bottom:36px;display:flex;align-items:center;gap:14px;font:600 22px/1 var(--p);letter-spacing:.3em}
+#bloqueio .marca svg{width:52px;height:46px}
+/* barra */
+.barra{position:absolute;inset:0 0 auto;height:30px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:0 12px;border-bottom:1px solid var(--a);background:linear-gradient(90deg,#2a1708,transparent 26%,transparent 74%,#06222a),var(--f)}
+.barra>div{display:flex;align-items:center;gap:6px;white-space:nowrap}.barra>div:last-child{justify-content:flex-end;gap:14px;color:var(--t2)}
+.barra svg{width:22px;height:19px}.barra strong{font:600 13px/1 var(--p);letter-spacing:.12em;color:var(--a);margin:0 8px 0 4px}
+.bt{font:500 11.5px/1 var(--p);letter-spacing:.04em;color:var(--a);background:#1b1512;border:1px solid var(--e);padding:4px 7px}.bt.on{background:var(--a);color:#17100a}
+.hora{font:600 16px/1 var(--p);letter-spacing:.06em;color:var(--c)}
+/* painel */
+.painel{position:absolute;left:8px;top:38px;width:304px;bottom:8px;padding:7px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--e);border-top:2px solid var(--a)}
+.q{--k:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));position:relative;padding:8px 10px 10px;background:var(--e);clip-path:var(--k)}
+.q::before{content:'';position:absolute;inset:1px;background:#0e0f13;clip-path:var(--k)}.q>*{position:relative}
+.q h2,.jan h2{font:600 13px/1.2 var(--p);letter-spacing:.14em;color:var(--a);margin-bottom:7px;text-shadow:0 0 9px #ff8c3270}.q h2 .jp{margin-left:7px;text-shadow:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:3px}.cal span{height:27px;padding-top:2px;line-height:1.2}.cal .w{height:18px;color:var(--t2);font-size:10.5px}.cal .v{color:var(--t2)}.cal .h{background:var(--a);color:#17100a;font-weight:700}
+.cal i{display:block;width:7px;height:7px;margin:1px auto 0;border-radius:50%;background:#3d9be9}.cal i.t{background:#d08b10;border-radius:0}
+.dest{border-left:2px solid var(--c);padding-left:8px;margin:9px 0}.dest b{display:block;font-size:13.5px}.t2{color:var(--t2)}
+.li{display:flex;gap:10px;padding:3px 0}.li em{font-style:normal;color:var(--a)}.li u{text-decoration:none;color:var(--c)}.li s{margin-left:auto;text-decoration:none;color:var(--t2);font-size:10.5px}
+.score{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;margin-top:8px;padding-top:7px;border-top:1px solid var(--g);font:500 10.5px var(--p);color:var(--t2)}.score b{font:600 17px var(--p);color:var(--a)}
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mod{text-align:center;font:500 10.5px/1.2 var(--p);color:var(--t);padding:7px 0 6px;border:1px solid var(--g);background:#131317}.mod svg{width:24px;height:24px;display:block;margin:0 auto 5px}
+.br{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.br div{border:1px solid var(--g);background:#131317;padding:4px 6px;font:500 10.5px var(--p);color:var(--t2)}.br b{display:block;font:600 17px/1.2 var(--p);color:var(--t)}
+.anota{margin-top:auto;border:1px solid var(--e);background:#131317;padding:8px 9px;color:var(--t2)}
+svg.ic{fill:none;stroke:var(--a);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:square}svg.ic .c{stroke:var(--c)}
+#mesa,#lancador,#trabalho{background-image:url(../app/cenario/cidade.jpg)}
+/* lançador */
+#lancador .veu{position:absolute;inset:31px 0 0 0;background:#07070a99}
+.lan{position:absolute;left:460px;top:170px;width:620px;border:1px solid var(--e);border-top:2px solid var(--a);padding:12px;box-shadow:0 24px 60px #000c}
+.lan .campo{display:flex;align-items:center;gap:12px;font-size:19px;padding:10px 12px;border:1px solid var(--c);background:#131317}.lan .campo i{width:9px;height:21px;background:var(--c);margin-left:-10px}
+.lan h3{font:600 11px var(--p);letter-spacing:.08em;color:var(--t2);margin:13px 4px 4px}
+.r{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid transparent;font-size:13px}.r.on{background:#2a1a0e;border-color:var(--a)}.r svg{width:20px;height:20px;flex:none}.r small{margin-left:auto;font-size:11px;color:var(--t2)}.r mark{background:none;color:var(--a)}
+/* janelas */
+.jan{position:absolute;border:1px solid var(--e);border-top:2px solid var(--a);overflow:hidden;background:var(--f)}.jan.off{border-top-color:var(--e)}
+.jan header{display:flex;align-items:center;gap:9px;height:31px;padding:0 11px;background:linear-gradient(90deg,#2a1708,transparent 40%,transparent 70%,#06222a)}.jan header svg{width:16px;height:16px}.jan h2{margin:0}.jan.off h2{color:var(--t2);text-shadow:none}.jan header span:last-child{margin-left:auto;color:var(--t2);letter-spacing:.7em}
+pre{font:12.5px/1.65 var(--m);padding:12px 16px;white-space:pre-wrap}pre b{font-weight:400;color:var(--a)}pre i{font-style:normal;color:var(--c)}pre u{text-decoration:none;color:var(--t2)}
+.pap{margin:0 22px;height:100%;background:#17130f;padding:22px 26px;font:13px/1.65 Georgia,serif;color:#e6d8c4}.pap h4{font:600 18px/1.3 Georgia,serif;margin-bottom:10px}.pap mark{background:#ff9d4550;color:inherit}
+#origami{height:440px;background:radial-gradient(60% 90% at 28% 60%,#3a1d08,#0c0d11)}#origami .g{position:absolute;left:110px;top:40px;width:390px;height:366px}.lst{position:absolute!important;left:470px;top:52px;width:330px;zoom:1.4}.fim{display:flex;align-items:center;gap:14px;border-top:1px solid var(--g);margin-top:9px;padding-top:8px;color:var(--t2)}.fim .uni{width:62px;height:58px}
+/* linha de base (2049) */
+#baseline{background:radial-gradient(75% 85% at 50% 38%,#cbd6c8,#a5b7a8 60%,#748a7e);color:#18221e}#baseline svg{position:absolute;inset:0}
+#baseline .frase{position:absolute;top:566px;width:100%;text-align:center;font:500 54px/1.1 var(--p);letter-spacing:.01em;color:#14201b}
+#baseline form{position:absolute;top:652px;left:390px;width:500px}#baseline input{width:100%;height:52px;border:0;border-bottom:2px solid #33453d;background:none;text-align:center;font:500 24px var(--p);color:#14201b;outline:0}#baseline input::placeholder{color:#4b6056}#baseline input:focus{border-color:#0b5c55}
+#baseline .pe{position:absolute;top:730px;width:100%;text-align:center;font:500 15px var(--p);color:#2c3d35}
+/* identidade */
+#marca{background:var(--f);padding:44px 52px}#marca .gr{display:grid;grid-template-columns:480px 1fr;gap:52px}
+#marca .box{height:420px;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 60%,#3a1d08,#0c0d11)}#marca .box svg{width:330px;height:310px}
+#marca h3{font:600 15px var(--p);color:var(--a);margin:0 0 12px;letter-spacing:.04em}#marca .tam{display:flex;align-items:flex-end;gap:26px;margin-bottom:34px}
+.cores{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:34px}.cores div{height:74px;padding:9px;font-size:11px;display:flex;flex-direction:column;justify-content:flex-end}
+.ics{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}.ics div{border:1px solid var(--g);background:#131317;padding:13px 0 9px;text-align:center;font:500 11px var(--p)}.ics svg{width:30px;height:30px;display:block;margin:0 auto 8px}
+#marca .nome{margin-top:34px;display:flex;align-items:baseline;gap:22px;font:600 78px/1 var(--p);letter-spacing:.3em}#marca .nome .jp{font-size:20px}
+</style>
+<section id="abertura"><div class="logo"></div><div class="nome"></div><div class="lema">MORE HUMAN THAN HUMAN</div><div id="carga"><div class="bl" data-n="28" data-on="19"></div><p><span>Biblioteca: abrindo o índice</span><b>5 de 7 interligados</b></p></div><div class="chao"></div><div class="uni refl"></div><div class="uni"></div></section>
+<section id="baseline"><svg width="1280" height="800" viewBox="0 0 1280 800"><g fill="none" stroke="#6f8579" stroke-width="2.500"><path d="M0 392H1280M36 0V800M1244 0V800M36 40Q36 18 60 18H1220Q1244 18 1244 40" /></g><g fill="none" stroke="#e3ebdf" stroke-width="1.500" transform="translate(0 3)"><path d="M0 392H1280M36 0V800M1244 0V800M36 40Q36 18 60 18H1220Q1244 18 1244 40" /></g>
+<rect x="486" y="60" width="308" height="470" rx="58" fill="#b9c7b8" stroke="#5f756a" stroke-width="3"/><rect x="491" y="65" width="298" height="460" rx="54" fill="none" stroke="#e6eee2" stroke-width="2"/><path d="M500 470q0 48 48 48h184q48 0 48-48" fill="none" stroke="#7f8f7c" stroke-width="6" opacity=".35"/>
+<g stroke="#3e4e47" stroke-width="1.500"><path d="M548 268h176v54H548z" fill="#dfe6dc"/><path d="M554 250h62v90h-62z" fill="#e9efe6"/><path d="M690 276h46v38h-46z" fill="#c2cec2"/><rect x="630" y="186" width="30" height="220" rx="5" fill="#eef3eb"/><path d="M626 406h38l-8 22h-22z" fill="#cfd9ce"/></g>
+<rect x="638" y="194" width="14" height="204" rx="3" fill="#070b0a"/><circle cx="597" cy="306" r="23" fill="#101715" stroke="#3e4e47" stroke-width="3"/><circle cx="597" cy="306" r="13" fill="#1d3a36"/><circle id="lente" cx="597" cy="306" r="5.500" fill="#ff4a2e"/><circle cx="572" cy="268" r="9" fill="#18211e"/><circle cx="598" cy="265" r="6" fill="#4a5a53"/><path d="M584 296a17 17 0 0 1 10-7" stroke="#e8fff5" stroke-width="2.500" fill="none"/></svg>
+<div class="frase" id="bf">Within cells interlinked</div><form id="bform" autocomplete="off"><input id="bi" aria-label="Repita as palavras" placeholder="repita e aperte Enter"></form><div class="pe" id="bp">3 de 6</div></section>
+<section id="origami"><div class="uni g"></div><div class="q lst"><h2>LISTA<span class="jp">リスト</span></h2><div class="li"><em>[✓]</em>Comprar filtro de café</div><div class="li"><em>[✓]</em>Comprar café</div><div class="li"><em>[✓]</em>Pilhas</div><div class="fim"><div class="uni"></div><span>Nada pendente</span></div></div></section>
+<section id="bloqueio"><div class="h">11:42</div><div class="d">sexta-feira, 25 de dezembro</div><div class="marca"><span class="lg"></span>TYRELL</div></section>
+<section id="mesa"></section>
+<section id="lancador"><div class="veu"></div><div class="lan grad"><div class="campo"><span style="color:var(--a)">❯</span>hotel<i></i></div>
+<h3>Biblioteca</h3><div class="r on"><svg data-i="livro"></svg><span><mark>Hotel</mark>ling (1931), The Economics of Exhaustible Resources</span><small>Enter abre</small></div><div class="r"><svg data-i="livro"></svg><span>Procurar “<mark>hotel</mark>” dentro dos PDFs</span><small>Ctrl+Enter</small></div>
+<h3>Arquivos</h3><div class="r"><svg data-i="pasta"></svg><span>notas_<mark>hotel</mark>ling.md</span><small>Pesquisa</small></div>
+<h3>Agenda</h3><div class="r"><svg data-i="agenda"></svg><span>Anotar “<mark>hotel</mark>”</span><small>vai para a lista</small></div>
+<h3>Claude</h3><div class="r"><svg data-i="claude"></svg><span>Perguntar ao Claude no terminal</span><small>Ctrl+Alt+T</small></div></div></section>
+<section id="trabalho"><div class="jan" style="left:320px;top:38px;width:472px;bottom:8px"><header><svg data-i="code"></svg><h2>VS CODE</h2><span>–□×</span></header><pre><u># exemplo de código</u>
+<b>library</b>(fixest)
+
+painel <b>&lt;-</b> <b>readRDS</b>(<i>"dados/painel.rds"</i>)
+
+m1 <b>&lt;-</b> <b>feols</b>(
+  y ~ x | municipio + ano,
+  data    = painel,
+  cluster = ~municipio
+)
+
+<b>etable</b>(m1)</pre></div>
+<div class="jan off" style="left:800px;top:38px;width:472px;height:373px"><header><svg data-i="livro"></svg><h2>BIBLIOTECA</h2><span>–□×</span></header><div class="pap"><h4>Artigo aberto na página da busca</h4>O texto aparece em papel escuro, com o <mark>trecho procurado</mark> marcado. O botão ◐ volta para o papel claro.<br><br>Ao fechar, a Biblioteca guarda a página em que você parou.</div></div>
+<div class="jan off" style="left:800px;top:419px;width:472px;bottom:8px"><header><svg data-i="claude"></svg><h2>CLAUDE</h2><span>–□×</span></header><pre><b>PS</b> projeto<b>&gt;</b> claude
+
+<i>❯</i> o que falta nos testes?
+
+<u>●</u> Falta cobrir a leitura do arquivo vazio.
+  Escrevo esse teste agora?
+
+<i>❯</i> ▌</pre></div></section>
+<section id="marca"><div class="gr"><div class="box lg"></div><div><h3>Do ícone da bandeja à tela de abertura</h3><div class="tam"></div><h3>Cores</h3><div class="cores"></div><h3>Ícones dos módulos</h3><div class="ics"></div></div></div><div class="nome"><span class="nm"></span><span class="jp">タイレル</span></div></section>
+<script>{
+const $=(s,r=document)=>[...r.querySelectorAll(s)];
+// Pirâmide em quatro lajes, face clara à esquerda, face em sombra à direita, feixe no topo.
+const w=y=>13+(y-22)*.62, pt=a=>a.map(p=>p.map(n=>n.toFixed(2)).join()).join(' ');
+const lajes=[[22,31],[34,44],[47,58],[61,74]];
+function logo(luz){let s='<defs><linearGradient id="fx" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffd9a0"/><stop offset="1" stop-color="#ff9d45" stop-opacity="0"/></linearGradient></defs>';
+ s+=luz?'<polygon points="46,21 54,21 62,-20 38,-20" fill="url(#fx)" opacity=".55"/><rect x="49.2" y="-20" width="1.6" height="41" fill="url(#fx)"/>':'<rect x="48.6" y="4" width="2.8" height="15" fill="#ffd9a0"/>';
+ for(const[a,b]of lajes){const q=y=>50+w(y)*.3;
+  s+=`<polygon points="${pt([[50-w(a),a],[q(a),a],[q(b),b],[50-w(b),b]])}" fill="#ff9d45"/><polygon points="${pt([[q(a),a],[50+w(a),a],[50+w(b),b],[q(b),b]])}" fill="#9a4f1c"/>`;
+  if(luz){let k=7;for(let y=a+1.4;y<b-1;y+=1.9)for(let x=50-w(y)+1.5;x<50+w(y)-1.5;x+=1.7){k=(k*73+41)%997;const d=x>q(y)-1.2&&x<q(y)+.6;if(!d)s+=`<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width=".75" height=".8" fill="${k%5==0?(k%3?'#ffe9c4':'#9ff0f2'):'#3a1a08'}" opacity="${k%5==0?1:.6}"/>`}}}
+ return `<svg viewBox="${luz?'0 -20 100 98':'0 2 100 76'}">${s}</svg>`}
+$('#abertura .logo')[0].innerHTML=logo(1).replace('<svg','<svg width="500" height="464"');
+// Letreiro em estêncil, como o das cadeiras do filme: traços largos com cortes.
+const L={T:'M0 5H28M36 5H64M32 5V60',Y:'M2 2L25 28M62 2L32 34V60',R:'M5 60V0M13 5H42Q58 5 58 19T42 33H13M36 36L58 60',E:'M5 0V60M13 5H54M13 30H48M13 55H54',L:'M5 0V60M13 55H52',C:'M58 14Q48 5 34 5M26 6Q5 9 5 30T26 54M34 55Q48 55 58 46',O:'M29 5Q5 7 5 30T29 55M37 5Q61 7 61 30T37 55',P:'M5 60V0M13 5H42Q58 5 58 19T42 33H13'};
+const nome=c=>{let x=0,g='';for(const l of 'TYRELL CORP'){if(l==' '){x+=34;continue}g+=`<path d="${L[l]}" transform="translate(${x} 0)"/>`;x+=l=='L'?68:l=='E'?72:82}g+=`<path d="M0 55H9" transform="translate(${x-6} 0)"/>`;return`<svg viewBox="-2 -2 ${x+8} 64" fill="none" stroke="${c}" stroke-width="9">${g}</svg>`};
+$('#abertura .nome')[0].innerHTML=nome('#f1e6d8');$('.nm')[0].innerHTML=nome('#f1e6d8').replace('<svg','<svg width="900" height="80"');
+// Unicórnio de papel prateado: facetas, luz âmbar vinda da pirâmide (esquerda).
+const U=[['22,58 8,64 3,92 15,74',2],['62,48 76,20 64,29',3],['28,74 44,73 35,88',3],['28,74 35,88 25,106 20,106 26,88',1],['38,73 50,73 45,89 49,106 43,106 38,89',4],['22,58 52,52 40,73',0],['22,58 40,73 28,74',3],['52,52 54,73 40,73',2],['52,52 68,46 81,64',1],['52,52 81,64 54,73',4],['62,48 81,64 84,31',2],['62,48 84,31 76,20',0],['80,19 85,17 80,6',1],['76,20 88,16 84,31',3],['88,16 105,34 84,31',0],['105,34 98,39 84,31',4],['87,16 92,20 110,-6',0],['66,68 75,66 74,106 69,106',1],['75,66 81,64 78,106 74,106',4],['76,66 84,58 101,72 95,78',2],['95,78 101,72 95,93 92,92',0]];
+const F=['#fff1dc','#d9cfc6','#a9a6a8','#6d6c74','#8a7f7a'];
+const uni=`<svg width="100%" height="100%" viewBox="0 -8 114 116">${U.map(([q,c])=>`<polygon points="${q}" fill="${F[c]}" stroke="#2a2220" stroke-width=".35" stroke-linejoin="round"/>`).join('')}</svg>`;
+$('.uni').forEach(e=>e.innerHTML=uni);
+// Linha de base: chamada e resposta. O texto completo do poema não vem no programa; quem usa pode pôr outras frases num arquivo.
+{const FR=['Cells','Interlinked','Within cells interlinked','Cells','Within','Interlinked'],el=i=>document.getElementById(i),nu=x=>x.toLowerCase().replace(/[^a-z ]/g,'').trim();
+ const jogo=location.hash=='#baseline'&&!/foto/.test(location.search);let n=0,t0=0,pri=0,ms=[];
+ const pede=()=>{el('bf').textContent=FR[n];el('bp').textContent=`${n+1} de ${FR.length}`;el('bi').value='';pri=0;t0=performance.now();el('bi').focus()};
+ el('bi').oninput=()=>{if(!pri)pri=performance.now()-t0};
+ el('bform').onsubmit=e=>{e.preventDefault();if(!jogo)return;if(nu(el('bi').value)!=nu(FR[n])){el('bp').textContent='Repita as palavras da parede';el('bi').select();return}ms.push(pri);if(++n<FR.length)return pede();const o=ms.sort((a,b)=>a-b),m=Math.round((o[2]+o[3])/2);el('bf').textContent=m+' ms';el('bp').textContent='foi o seu tempo para começar a responder';el('bform').style.display='none'};
+ if(jogo)pede();}
+$('.lg').forEach(e=>e.innerHTML=logo(e.classList.contains('box')));
+$('.tam')[0].innerHTML=[96,56,32,20].map(n=>logo(0).replace('<svg',`<svg width="${n}" height="${n*.76}"`)).join('');
+const I={agenda:'<path d="M4 6h16v14H4zM4 10h16"/><path class="c" d="M8 3v4M16 3v4M8 14h3"/>',pasta:'<path d="M3 6h7l2 3h9v10H3z"/><path class="c" d="M7 14h6"/>',livro:'<path d="M12 6v14M12 6L4 4v14l8 2 8-2V4z"/><path class="c" d="M15 9l3-.7M15 12.500l3-.7"/>',claude:'<path d="M3 4h18v16H3z"/><path class="c" d="M7 9l3 3-3 3M12 15h5"/>',code:'<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/><path class="c" d="M13.500 5l-3 14"/>',painel:'<path d="M3 4h18v16H3z"/><path class="c" d="M7 16v-4M12 16V8M17 16v-6"/>',fundo:'<path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4"/><path class="c" d="M16 8h1"/>',busca:'<circle cx="10" cy="10" r="6"/><path class="c" d="M15 15l6 6"/>'};
+const N={agenda:'Agenda',pasta:'Arquivos',livro:'Biblioteca',claude:'Claude',code:'VS Code',painel:'Painéis',fundo:'Fundo',busca:'Lançador'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24">${I[k]}</svg>`;
+$('svg[data-i]').forEach(e=>e.outerHTML=ic(e.dataset.i));
+$('.ics')[0].innerHTML=Object.keys(I).map(k=>`<div>${ic(k)}${N[k]}</div>`).join('');
+$('.cores')[0].innerHTML=[['#0c0d11','fundo'],['#7a5433','borda'],['#ff9d45','estrutura',1],['#5fdcea','ativo',1],['#f1e6d8','texto',1],['#ff7a6b','alerta',1]].map(([c,n,d])=>`<div style="background:${c};color:${d?'#17100a':'#f1e6d8'};${c=='#0c0d11'?'border:1px solid #33261c':''}">${n}<br>${c}</div>`).join('');
+const dias=[...Array(28)].map((_,i)=>{const d=new Date(2026,11,14+i),h=i==11;const m={19:'<i></i>',23:'<i class="t"></i>'}[i]||'';return`<span class="${h?'h':i<11?'v':''}">${d.getDate()}${m}</span>`}).join('');
+const barra=on=>`<div class="barra"><div>${logo(0)}<strong>SEX 25/12</strong>${['Painéis ▾','Arquivos','Biblioteca','❯ Claude','VS Code','Fundo'].map(t=>`<span class="bt${t=='❯ Claude'?' on':''}">${t}</span>`).join('')}</div><div><span style="color:var(--c)">›</span> Reunião · sáb 02/01 09:20</div><div><span>CPU 12%</span><span>MEM 48%</span><span>BAT 81%</span><span class="hora">11:42</span></div></div>`;
+const painel=`<div class="painel grad"><div class="q"><h2>AGENDA<span class="jp">予定</span></h2><div class="cal">${['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<span class="w">${x}</span>`).join('')}${dias}</div><div class="dest"><span class="t2">Próximo</span><b>Reunião</b><span class="t2">sáb 02/01 09:20 · 8 dias</span></div><div class="li"><em>[ ]</em>Entregar o relatório<s>06/01</s></div><div class="score">SCORE<div class="bl" data-n="14" data-on="8"></div><b>57</b></div></div><div class="q"><h2>LISTA<span class="jp">リスト</span></h2>${['Comprar filtro de café','Comprar café','Pilhas'].map(t=>`<div class="li"><em>[ ]</em>${t}</div>`).join('')}</div><div class="q"><h2>BRASIL<span class="jp">経済</span></h2><div class="br">${[['Dólar','5,68'],['Selic','13,75'],['IPCA','4,82'],['Desemp.','5,1']].map(([n,v])=>`<div>${n}<b>${v}</b></div>`).join('')}</div></div><div class="q"><h2>MÓDULOS<span class="jp">画面</span></h2><div class="mods">${['pasta','livro','claude','code','painel','fundo','busca','agenda'].map(k=>`<div class="mod">${ic(k)}${N[k]}</div>`).join('')}</div></div><div class="anota">Anotar… (ex.: reunião amanhã 15h)</div></div>`;
+for(const id of['mesa','lancador','trabalho'])document.getElementById(id).insertAdjacentHTML('afterbegin',barra()+painel);
+$('.bl').forEach(e=>e.innerHTML=[...Array(+e.dataset.n)].map((_,i)=>`<i class="${i<e.dataset.on?'on':''}"></i>`).join(''));
+document.getElementById(location.hash.slice(1)||'mesa').style.display='block';
+}</script></html>

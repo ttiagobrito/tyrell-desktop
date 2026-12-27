@@ -1,0 +1,26 @@
+{
+  "terminal": "~\\Documents\\meu-projeto",
+  "atalhos": "~\\Documents\\atalhos",
+  "acentos": { "relatorio": "relatório" },
+  "lugares": [
+    "~\\Documents",
+    "~\\Downloads",
+    { "nome": "Projeto", "caminho": "~\\Documents\\meu-projeto" }
+  ],
+  "biblioteca": {
+    "entram": ["~\\Documents", "~\\Downloads"],
+    "fora": ["~\\Documents\\privado"],
+    "minimo": 5
+  },
+  "foraDoLancador": ["~\\Downloads\\Instaladores"],
+  "fundos": "~\\Pictures\\fundos",
+  "ajustesFundos": { "foto-em-pe.jpg": { "girar": 90, "x": 0 } },
+  "temaPaineis": "~\\Documents\\tema-das-minhas-paginas.css",
+  "brasil": false,
+  "r": "C:\\Program Files\\R\\R-4.5.1",
+  "agenda": {
+    "url": "https://endereco-da-sua-agenda",
+    "chave": "chave da agenda (sem ela, o painel pede um código)",
+    "bot": "https://t.me/nome_do_bot"
+  }
+}
